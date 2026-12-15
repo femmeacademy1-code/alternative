@@ -16,22 +16,20 @@ const { fontFamily } = loadFont("normal", {
   subsets: ["hebrew", "latin"],
 });
 
-const GREEN = "#52725a";
-const BROWN = "#72544b";
-const ORANGE = "#c46a2f";
-const CREAM = "#f3ece2";
+export const GREEN = "#52725a";
+export const BROWN = "#72544b";
+export const ORANGE = "#c46a2f";
+export const CREAM = "#f3ece2";
 
-const VIDEO_SUNSET = staticFile("clips/sunset.mp4");
+const VIDEO_NIGHT = staticFile("clips/night.mp4");
 const VIDEO_FOREST = staticFile("clips/forest.mp4");
-const VIDEO_INSIDE = staticFile("clips/interiors.mp4");
 const VIDEO_COUPLE = staticFile("clips/couple.mp4");
 const PHOTO_TENTS = staticFile("img/user-tents.jpg");
-const LOGO = staticFile("img/16677773.png");
+export const LOGO = staticFile("img/16677773.png");
 
 const SCENES = {
   hook: 100,
   brand: 130,
-  inside: 120,
   features: 150,
   sizes: 190,
   cta: 130,
@@ -39,14 +37,13 @@ const SCENES = {
 export const BELL_AD_DURATION =
   SCENES.hook +
   SCENES.brand +
-  SCENES.inside +
   SCENES.features +
   SCENES.sizes +
   SCENES.cta;
 
 const FADE = 12;
 
-const useReveal = (delay = 0) => {
+export const useReveal = (delay = 0) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame - delay, fps, config: { damping: 200 } });
@@ -56,7 +53,7 @@ const useReveal = (delay = 0) => {
   };
 };
 
-const Photo: React.FC<{
+export const Photo: React.FC<{
   src: string;
   duration: number;
   dark?: number;
@@ -100,7 +97,7 @@ const Photo: React.FC<{
   );
 };
 
-const Scene: React.FC<{ duration: number; children: React.ReactNode }> = ({
+export const Scene: React.FC<{ duration: number; children: React.ReactNode }> = ({
   duration,
   children,
 }) => {
@@ -123,7 +120,7 @@ const Hook: React.FC = () => {
   const b = useReveal(24);
   return (
     <Scene duration={SCENES.hook}>
-      <Photo video src={VIDEO_SUNSET} duration={SCENES.hook} />
+      <Photo video src={VIDEO_NIGHT} duration={SCENES.hook} />
       <AbsoluteFill
         style={{ justifyContent: "flex-end", padding: "0 80px 260px" }}
       >
@@ -223,36 +220,6 @@ const Brand: React.FC = () => {
         {pill("בד אוקספורד פרימיום", 40)}
         {pill("100% אטום למים", 52)}
         {pill("אחריות יצרן 12 חודשים", 64)}
-      </AbsoluteFill>
-    </Scene>
-  );
-};
-
-const Inside: React.FC = () => {
-  const a = useReveal(8);
-  const b = useReveal(22);
-  return (
-    <Scene duration={SCENES.inside}>
-      <Photo video src={VIDEO_INSIDE} duration={SCENES.inside} dark={0.4} />
-      <AbsoluteFill
-        style={{ justifyContent: "flex-end", padding: "0 80px 260px" }}
-      >
-        <div
-          style={{
-            ...a,
-            color: "#fff",
-            fontSize: 130,
-            fontWeight: 800,
-            lineHeight: 1.05,
-          }}
-        >
-          בפנים,
-          <br />
-          קסם אמיתי
-        </div>
-        <div style={{ ...b, color: CREAM, fontSize: 56, marginTop: 30 }}>
-          מרווח, אוורירי ומוכן לאירוח
-        </div>
       </AbsoluteFill>
     </Scene>
   );
@@ -520,7 +487,6 @@ export const BellAd: React.FC = () => {
     <AbsoluteFill style={{ background: "#000" }}>
       {seq(SCENES.hook, <Hook />)}
       {seq(SCENES.brand, <Brand />)}
-      {seq(SCENES.inside, <Inside />)}
       {seq(SCENES.features, <Features />)}
       {seq(SCENES.sizes, <Sizes />)}
       {seq(SCENES.cta, <Cta />)}
