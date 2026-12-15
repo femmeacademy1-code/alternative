@@ -11,7 +11,7 @@ import {
 } from "remotion";
 import { CREAM, LOGO, ORANGE, fontFamily } from "./BellAd";
 
-const HIGHLIGHT = "#ffb36b";
+export const HIGHLIGHT = "#ffb36b";
 
 type ClipDef = {
   src: string;
@@ -80,7 +80,7 @@ const CLIPS: ClipDef[] = [
 const CTA_FROM = 780;
 export const BELL_CLIPS_TEXT_DURATION = 885;
 
-const shadow = "0 6px 28px rgba(0,0,0,0.65)";
+export const shadow = "0 6px 28px rgba(0,0,0,0.65)";
 
 const Word: React.FC<{ text: string; delay: number; hl: boolean }> = ({
   text,
@@ -179,7 +179,7 @@ const SubPill: React.FC<{ text: string; delay: number }> = ({ text, delay }) => 
   );
 };
 
-const RentBadge: React.FC = () => {
+export const RentBadge: React.FC = () => {
   const frame = useCurrentFrame();
   const pulse = 1 + 0.05 * Math.sin(frame / 5);
   return (
@@ -207,7 +207,7 @@ const RentBadge: React.FC = () => {
   );
 };
 
-const LogoTag: React.FC = () => {
+export const LogoTag: React.FC = () => {
   const frame = useCurrentFrame();
   const fade = interpolate(frame, [0, 20], [0, 1], { extrapolateRight: "clamp" });
   return (
@@ -228,7 +228,7 @@ const LogoTag: React.FC = () => {
   );
 };
 
-const Stamp: React.FC<{ text: string }> = ({ text }) => {
+export const Stamp: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
   const s = spring({ frame: frame - 18, fps: 30, config: { damping: 8, stiffness: 120 } });
   return (
@@ -297,7 +297,7 @@ const ClipScene: React.FC<ClipDef> = ({ src, frames, position, title, hl, sub, s
   );
 };
 
-const EndCard: React.FC = () => {
+export const EndCard: React.FC<{ lift?: number }> = ({ lift = 0 }) => {
   const frame = useCurrentFrame();
   const fade = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: "clamp" });
   const pulse = 1 + 0.045 * Math.sin(frame / 4);
@@ -312,7 +312,7 @@ const EndCard: React.FC = () => {
         justifyContent: "center",
         alignItems: "center",
         textAlign: "center",
-        padding: "0 70px",
+        padding: `0 70px ${lift}px`,
       }}
     >
       <div
