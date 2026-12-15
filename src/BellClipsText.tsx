@@ -68,7 +68,7 @@ const CLIPS: ClipDef[] = [
   {
     src: "couple.mp4",
     from: 645,
-    frames: 240,
+    frames: 150,
     title: "קמפינג רומנטי",
     hl: ["רומנטי"],
     sub: "רגעים של שניים, בלב הטבע",
@@ -257,7 +257,7 @@ const EndCard: React.FC = () => {
     <AbsoluteFill
       style={{
         opacity: fade,
-        background: "rgba(20,14,10,0.93)",
+        background: "rgba(34,24,18,1)",
         direction: "rtl",
         fontFamily,
         justifyContent: "center",
