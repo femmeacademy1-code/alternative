@@ -183,7 +183,7 @@ const Brand: React.FC = () => {
   };
   return (
     <Scene duration={SCENES.brand}>
-      <Photo video src={VIDEO_FOREST} duration={SCENES.brand} dark={0.5} position="35% 50%" />
+      <Photo video src={VIDEO_FOREST} duration={SCENES.brand} dark={0.5} position="59.5% 50%" />
       <AbsoluteFill
         style={{ justifyContent: "flex-start", padding: "260px 80px 0" }}
       >
