@@ -19,10 +19,16 @@ import {
 
 const SPEED = 1.1;
 const LEAD = 0.3;
-const toFrame = (t: number) => Math.round(((t - LEAD) / SPEED) * 30);
+// The filler word and the pause after it (26.55s to 27.47s) were cut from the audio.
+const CUT_FROM = 26.55;
+const CUT_TO = 27.47;
+const toFrame = (t: number) => {
+  const kept = t >= CUT_TO ? t - (CUT_TO - CUT_FROM) : Math.min(t, CUT_FROM);
+  return Math.round(((kept - LEAD) / SPEED) * 30);
+};
 
-export const BELL_VOICE_DURATION = 930;
-const CTA_FROM = 828;
+export const BELL_VOICE_DURATION = 918;
+const CTA_FROM = 800;
 
 type Clip = { src: string; from: number; frames: number; position?: string };
 
@@ -32,7 +38,7 @@ const CLIPS: Clip[] = [
   { src: "forest.mp4", from: 270, frames: 150, position: "59.5% 50%" },
   { src: "sunset-b.mp4", from: 405, frames: 135 },
   { src: "night.mp4", from: 525, frames: 120 },
-  { src: "couple.mp4", from: 630, frames: 213 },
+  { src: "couple.mp4", from: 630, frames: 185 },
 ];
 
 // [start, end] are seconds in the original recording.
@@ -46,7 +52,7 @@ const CUES: { s: number; e: number; text: string; hl: string[] }[] = [
   { s: 18.3, e: 20.95, text: "רצפת PVC עבה ואטימות מלאה למים", hl: ["ואטימות", "למים"] },
   { s: 21.3, e: 24.4, text: "האוהל מגיע עם פתח ייעודי למזגן ופתח ייעודי לקמין", hl: ["למזגן", "לקמין"] },
   { s: 24.5, e: 26.15, text: "רשתות על כל הפתחים", hl: ["רשתות"] },
-  { s: 26.2, e: 29.0, text: "נותן לכם פתרון מושלם", hl: ["מושלם"] },
+  { s: 27.5, e: 29.0, text: "נותן לכם פתרון מושלם", hl: ["מושלם"] },
   { s: 29.0, e: 31.0, text: "גם לטבע וגם לחצר הביתית", hl: ["לטבע", "לחצר"] },
   { s: 31.0, e: 34.1, text: "אפשר להזמין אצלנו. לחצו כאן ונמשיך משם", hl: ["להזמין"] },
 ];
