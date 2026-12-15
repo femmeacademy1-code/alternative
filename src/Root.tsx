@@ -1,9 +1,15 @@
-import { MyComposition } from "./Composition";
+import { Composition } from "remotion";
+import { BellAd, BELL_AD_DURATION } from "./BellAd";
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <>
-      <MyComposition />
-    </>
+    <Composition
+      id="BellAd"
+      component={BellAd}
+      durationInFrames={BELL_AD_DURATION}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
   );
 };
