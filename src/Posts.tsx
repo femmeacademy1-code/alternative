@@ -1,20 +1,7 @@
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { CREAM, LOGO, ORANGE, BROWN, fontFamily } from "./BellAd";
 import { HIGHLIGHT, shadow } from "./BellClipsText";
-
-const hlWords = (text: string, hl: string[], color: string) =>
-  text.split(" ").map((w, i) => (
-    <span
-      key={i}
-      style={{
-        color: hl.some((h) => w.includes(h)) ? color : "inherit",
-        marginInline: 10,
-        display: "inline-block",
-      }}
-    >
-      {w}
-    </span>
-  ));
+import { CenterBar, CenterTitle, HandSub, GREEN_BRAND, hand } from "./centered";
 
 const Logo: React.FC<{ w?: number }> = ({ w = 250 }) => (
   <div
@@ -51,48 +38,17 @@ export const PhotoPost: React.FC<PhotoPostProps> = ({ img, title, hl, sub, posit
     <AbsoluteFill
       style={{
         background:
-          "linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.82) 100%)",
+          "radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.25) 100%)",
       }}
     />
     <div style={{ position: "absolute", top: 56, left: 56 }}>
       <Logo />
     </div>
-    <AbsoluteFill style={{ justifyContent: "flex-end", padding: "0 64px 72px" }}>
-      <div
-        style={{
-          width: 190,
-          height: 16,
-          borderRadius: 8,
-          background: ORANGE,
-          marginBottom: 28,
-        }}
-      />
-      <div
-        style={{
-          color: "#fff",
-          fontSize: 112,
-          fontWeight: 800,
-          lineHeight: 1.06,
-          textShadow: shadow,
-          marginInline: -10,
-        }}
-      >
-        {hlWords(title, hl, HIGHLIGHT)}
-      </div>
-      <div
-        style={{
-          marginTop: 34,
-          alignSelf: "flex-start",
-          background: `linear-gradient(90deg, ${ORANGE}, #e0813f)`,
-          color: "#fff",
-          fontSize: 58,
-          fontWeight: 800,
-          padding: "18px 44px",
-          borderRadius: 24,
-          boxShadow: "0 14px 36px rgba(196,106,47,0.55)",
-        }}
-      >
-        {sub}
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 60px 40px" }}>
+      <CenterBar />
+      <CenterTitle text={title} hl={hl} size={116} animate={false} />
+      <div style={{ marginTop: 44, display: "flex" }}>
+        <HandSub text={sub} size={84} animate={false} />
       </div>
     </AbsoluteFill>
   </AbsoluteFill>
@@ -160,13 +116,22 @@ export const UseSlide: React.FC<SlideProps> = ({ n, total, img, title, hl, desc,
         <Logo w={210} />
       </div>
     </div>
-    <div style={{ padding: "52px 64px 0", display: "grid", gap: 22 }}>
-      <div style={{ color: BROWN, fontSize: 124, fontWeight: 800, lineHeight: 1.05, marginInline: -10 }}>
-        {hlWords(title, hl, ORANGE)}
-      </div>
-      <div style={{ color: "#5d4d46", fontSize: 54, fontWeight: 400, lineHeight: 1.3 }}>{desc}</div>
+    <div
+      style={{
+        height: 550 - 130,
+        padding: "0 56px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        textAlign: "center",
+        gap: 18,
+      }}
+    >
+      <CenterTitle text={title} hl={hl} size={120} animate={false} color={BROWN} hlColor={ORANGE} noShadow />
+      <div style={{ fontFamily: hand, color: GREEN_BRAND, fontSize: 82, lineHeight: 1.15 }}>{desc}</div>
     </div>
-    <div style={{ position: "absolute", bottom: 60, right: 64 }}>
+    <div style={{ position: "absolute", bottom: 56, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <Dots n={n} total={total} />
     </div>
   </AbsoluteFill>
@@ -187,7 +152,7 @@ export const CoverSlide: React.FC<{ total: number }> = ({ total }) => (
     <div style={{ position: "absolute", top: 56, left: 56 }}>
       <Logo />
     </div>
-    <AbsoluteFill style={{ justifyContent: "flex-end", padding: "0 64px 150px" }}>
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", padding: "0 64px 90px" }}>
       <div style={{ color: HIGHLIGHT, fontSize: 70, fontWeight: 800, textShadow: shadow }}>
         אוהל לוטוס
       </div>
@@ -205,22 +170,11 @@ export const CoverSlide: React.FC<{ total: number }> = ({ total }) => (
         <br />
         לאוהל בחצר
       </div>
-      <div
-        style={{
-          marginTop: 36,
-          alignSelf: "flex-start",
-          background: `linear-gradient(90deg, ${ORANGE}, #e0813f)`,
-          color: "#fff",
-          fontSize: 56,
-          fontWeight: 800,
-          padding: "16px 44px",
-          borderRadius: 24,
-        }}
-      >
-        החליקו לגלות
+      <div style={{ marginTop: 40, display: "flex" }}>
+        <HandSub text="החליקו לגלות" size={96} animate={false} />
       </div>
     </AbsoluteFill>
-    <div style={{ position: "absolute", bottom: 60, right: 64 }}>
+    <div style={{ position: "absolute", bottom: 56, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <Dots n={1} total={total} />
     </div>
   </AbsoluteFill>
@@ -244,10 +198,8 @@ export const CtaSlide: React.FC<{ total: number }> = ({ total }) => (
       <br />
       <span style={{ color: HIGHLIGHT }}>בחדר הבא שלכם</span>
     </div>
-    <div style={{ marginTop: 40, color: CREAM, fontSize: 48, lineHeight: 1.3 }}>
-      נעזור לכם לבחור גודל
-      <br />
-      ולהפוך את החלום למקום
+    <div style={{ marginTop: 40, display: "flex" }}>
+      <HandSub text="נעזור לכם לבחור גודל ולהפוך את החלום למקום" size={70} animate={false} />
     </div>
     <div
       style={{
@@ -263,7 +215,7 @@ export const CtaSlide: React.FC<{ total: number }> = ({ total }) => (
       שלחו לנו הודעה
     </div>
     <div style={{ marginTop: 40, color: CREAM, fontSize: 44 }}>החל מ-6,800 ₪ · לא כולל מע״מ</div>
-    <div style={{ position: "absolute", bottom: 60, right: 64 }}>
+    <div style={{ position: "absolute", bottom: 56, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <Dots n={total} total={total} />
     </div>
   </AbsoluteFill>

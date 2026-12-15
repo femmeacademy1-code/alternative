@@ -11,7 +11,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import { CREAM, LOGO, ORANGE, fontFamily } from "./BellAd";
-import { HIGHLIGHT, LogoTag, SubPill, Title, shadow } from "./BellClipsText";
+import { HIGHLIGHT, LogoTag, shadow } from "./BellClipsText";
+import { CenterTitle, HandSub } from "./centered";
 
 export type ReelScene = {
   src: string;
@@ -53,15 +54,17 @@ const Shot: React.FC<{ s: ReelScene; index: number }> = ({ s, index }) => {
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0.78) 100%)",
+            "radial-gradient(ellipse at 50% 52%, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.2) 100%)",
         }}
       />
-      <AbsoluteFill style={{ justifyContent: "flex-end", padding: "0 70px 220px" }}>
-        <div
-          style={{ width: 200 * bar, height: 16, borderRadius: 8, background: ORANGE, marginBottom: 30 }}
-        />
-        <Title text={s.title} hl={s.hl} />
-        {s.sub ? <SubPill text={s.sub} delay={20} /> : null}
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 60px 60px" }}>
+        <div style={{ width: 200 * bar, height: 14, borderRadius: 7, background: ORANGE, marginBottom: 30 }} />
+        <CenterTitle text={s.title} hl={s.hl} />
+        {s.sub ? (
+          <div style={{ marginTop: 40, display: "flex" }}>
+            <HandSub text={s.sub} size={104} delay={20} />
+          </div>
+        ) : null}
       </AbsoluteFill>
     </AbsoluteFill>
   );
