@@ -110,7 +110,7 @@ const Word: React.FC<{ text: string; delay: number; hl: boolean }> = ({
   );
 };
 
-const Title: React.FC<{ text: string; hl?: string[] }> = ({ text, hl = [] }) => (
+export const Title: React.FC<{ text: string; hl?: string[] }> = ({ text, hl = [] }) => (
   <div
     style={{
       fontSize: 132,
@@ -130,7 +130,7 @@ const Title: React.FC<{ text: string; hl?: string[] }> = ({ text, hl = [] }) => 
   </div>
 );
 
-const SubPill: React.FC<{ text: string; delay: number }> = ({ text, delay }) => {
+export const SubPill: React.FC<{ text: string; delay: number }> = ({ text, delay }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame - delay, fps, config: { damping: 14 } });
