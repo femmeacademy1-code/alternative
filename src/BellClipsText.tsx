@@ -21,6 +21,7 @@ type ClipDef = {
   title: string;
   hl?: string[];
   sub?: string;
+  stamp?: string;
 };
 
 const CLIPS: ClipDef[] = [
@@ -64,6 +65,7 @@ const CLIPS: ClipDef[] = [
     title: "גשם בחוץ, נעים בפנים",
     hl: ["נעים"],
     sub: "אוקספורד אטום וחזק · לחימום ולקירור",
+    stamp: "עמיד למים",
   },
   {
     src: "couple.mp4",
@@ -226,7 +228,32 @@ const LogoTag: React.FC = () => {
   );
 };
 
-const ClipScene: React.FC<ClipDef> = ({ src, frames, position, title, hl, sub }) => {
+const Stamp: React.FC<{ text: string }> = ({ text }) => {
+  const frame = useCurrentFrame();
+  const s = spring({ frame: frame - 18, fps: 30, config: { damping: 8, stiffness: 120 } });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 430,
+        right: 90,
+        transform: `scale(${s}) rotate(-9deg)`,
+        background: "#fff",
+        color: ORANGE,
+        border: `10px solid ${ORANGE}`,
+        borderRadius: 36,
+        padding: "18px 50px",
+        fontSize: 104,
+        fontWeight: 800,
+        boxShadow: "0 16px 40px rgba(0,0,0,0.5)",
+      }}
+    >
+      {text}
+    </div>
+  );
+};
+
+const ClipScene: React.FC<ClipDef> = ({ src, frames, position, title, hl, sub, stamp }) => {
   const frame = useCurrentFrame();
   const fade = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: "clamp" });
   const zoom = interpolate(frame, [0, frames], [1, 1.1]);
@@ -250,6 +277,7 @@ const ClipScene: React.FC<ClipDef> = ({ src, frames, position, title, hl, sub })
             "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.78) 100%)",
         }}
       />
+      {stamp ? <Stamp text={stamp} /> : null}
       <AbsoluteFill
         style={{ justifyContent: "flex-end", padding: "0 70px 220px" }}
       >
@@ -290,13 +318,13 @@ const EndCard: React.FC = () => {
       <div
         style={{ background: CREAM, borderRadius: 40, padding: "28px 48px" }}
       >
-        <Img src={LOGO} style={{ width: 460, display: "block" }} />
+        <Img src={LOGO} style={{ width: 380, display: "block" }} />
       </div>
       <div
         style={{
-          marginTop: 70,
+          marginTop: 50,
           color: "#fff",
-          fontSize: 168,
+          fontSize: 150,
           fontWeight: 800,
           lineHeight: 1.02,
           textShadow: shadow,
@@ -309,7 +337,23 @@ const EndCard: React.FC = () => {
       </div>
       <div
         style={{
-          marginTop: 70,
+          marginTop: 44,
+          color: "#fff",
+          fontSize: 86,
+          fontWeight: 800,
+          whiteSpace: "nowrap",
+          textShadow: shadow,
+          transform: `scale(${pop})`,
+        }}
+      >
+        החל מ-<span style={{ color: HIGHLIGHT }}>3,600 ₪</span> לאוהל
+      </div>
+      <div style={{ color: CREAM, fontSize: 40, marginTop: 6 }}>
+        לא כולל מע״מ
+      </div>
+      <div
+        style={{
+          marginTop: 50,
           transform: `scale(${pulse})`,
           background: `linear-gradient(90deg, ${ORANGE}, #e0813f)`,
           color: "#fff",
