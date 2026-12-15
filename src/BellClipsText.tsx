@@ -205,6 +205,27 @@ const RentBadge: React.FC = () => {
   );
 };
 
+const LogoTag: React.FC = () => {
+  const frame = useCurrentFrame();
+  const fade = interpolate(frame, [0, 20], [0, 1], { extrapolateRight: "clamp" });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 118,
+        left: 70,
+        opacity: fade,
+        background: CREAM,
+        borderRadius: 28,
+        padding: "14px 26px",
+        boxShadow: "0 12px 34px rgba(0,0,0,0.4)",
+      }}
+    >
+      <Img src={LOGO} style={{ width: 250, display: "block" }} />
+    </div>
+  );
+};
+
 const ClipScene: React.FC<ClipDef> = ({ src, frames, position, title, hl, sub }) => {
   const frame = useCurrentFrame();
   const fade = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: "clamp" });
@@ -269,7 +290,7 @@ const EndCard: React.FC = () => {
       <div
         style={{ background: CREAM, borderRadius: 40, padding: "28px 48px" }}
       >
-        <Img src={LOGO} style={{ width: 360, display: "block" }} />
+        <Img src={LOGO} style={{ width: 460, display: "block" }} />
       </div>
       <div
         style={{
@@ -324,6 +345,7 @@ export const BellClipsText: React.FC = () => (
     ))}
     <Sequence from={0} durationInFrames={CTA_FROM}>
       <RentBadge />
+      <LogoTag />
     </Sequence>
     <Sequence from={CTA_FROM} durationInFrames={BELL_CLIPS_TEXT_DURATION - CTA_FROM}>
       <EndCard />
