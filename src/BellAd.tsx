@@ -11,7 +11,7 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Assistant";
 
-const { fontFamily } = loadFont("normal", {
+export const { fontFamily } = loadFont("normal", {
   weights: ["400", "700", "800"],
   subsets: ["hebrew", "latin"],
 });
