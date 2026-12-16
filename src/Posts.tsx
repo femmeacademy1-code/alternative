@@ -48,7 +48,7 @@ export const PhotoPost: React.FC<PhotoPostProps> = ({ img, title, hl, sub, posit
       <CenterBar />
       <CenterTitle text={title} hl={hl} size={116} animate={false} />
       <div style={{ marginTop: 44, display: "flex" }}>
-        <HandSub text={sub} size={84} animate={false} />
+        <HandSub text={sub} size={70} animate={false} />
       </div>
     </AbsoluteFill>
   </AbsoluteFill>
@@ -129,7 +129,7 @@ export const UseSlide: React.FC<SlideProps> = ({ n, total, img, title, hl, desc,
       }}
     >
       <CenterTitle text={title} hl={hl} size={120} animate={false} color={BROWN} hlColor={ORANGE} noShadow />
-      <div style={{ fontFamily: hand, color: GREEN_BRAND, fontSize: 82, lineHeight: 1.15 }}>{desc}</div>
+      <div style={{ fontFamily: hand, color: GREEN_BRAND, fontSize: 78, fontWeight: 600, lineHeight: 1.2 }}>{desc}</div>
     </div>
     <div style={{ position: "absolute", bottom: 56, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <Dots n={n} total={total} />

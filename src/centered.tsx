@@ -1,10 +1,9 @@
 import { interpolate, spring, useCurrentFrame } from "remotion";
-import { loadFont } from "@remotion/google-fonts/GveretLevin";
-import { CREAM, ORANGE } from "./BellAd";
+import { CREAM, ORANGE, fontFamily } from "./BellAd";
 import { HIGHLIGHT, shadow } from "./BellClipsText";
 
 export const GREEN_BRAND = "#52725a";
-export const hand = loadFont("normal", { subsets: ["hebrew", "latin"] }).fontFamily;
+export const hand = fontFamily;
 
 /** Centered animated title (words pop in). */
 export const CenterTitle: React.FC<{
@@ -68,7 +67,7 @@ export const HandSub: React.FC<{
         fontFamily: hand,
         color: GREEN_BRAND,
         fontSize: size,
-        fontWeight: 400,
+        fontWeight: 700,
         lineHeight: 1.15,
         padding: card ? "14px 52px 22px" : 0,
         borderRadius: 34,
