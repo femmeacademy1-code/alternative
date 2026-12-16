@@ -1,3 +1,4 @@
+import { CenterTitle, HandSub } from "./centered";
 import {
   AbsoluteFill,
   Img,
@@ -235,8 +236,9 @@ export const Stamp: React.FC<{ text: string }> = ({ text }) => {
     <div
       style={{
         position: "absolute",
-        top: 430,
-        right: 90,
+        top: 400,
+        left: "50%",
+        marginLeft: -260,
         transform: `scale(${s}) rotate(-9deg)`,
         background: "#fff",
         color: ORANGE,
@@ -271,27 +273,16 @@ const ClipScene: React.FC<ClipDef> = ({ src, frames, position, title, hl, sub, s
           transform: `scale(${zoom})`,
         }}
       />
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.78) 100%)",
-        }}
-      />
+      <AbsoluteFill style={{ background: "rgba(0,0,0,0.16)" }} />
       {stamp ? <Stamp text={stamp} /> : null}
-      <AbsoluteFill
-        style={{ justifyContent: "flex-end", padding: "0 70px 220px" }}
-      >
-        <div
-          style={{
-            width: 200 * bar,
-            height: 16,
-            borderRadius: 8,
-            background: ORANGE,
-            marginBottom: 30,
-          }}
-        />
-        <Title text={title} hl={hl} />
-        {sub ? <SubPill text={sub} delay={26} /> : null}
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 60px 60px" }}>
+        <div style={{ width: 200 * bar, height: 14, borderRadius: 7, background: ORANGE, marginBottom: 30 }} />
+        <CenterTitle text={title} hl={hl} />
+        {sub ? (
+          <div style={{ marginTop: 40, display: "flex" }}>
+            <HandSub text={sub} size={104} delay={26} />
+          </div>
+        ) : null}
       </AbsoluteFill>
     </AbsoluteFill>
   );

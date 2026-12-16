@@ -70,9 +70,9 @@ const Caption: React.FC<{ text: string; hl: string[]; frames: number }> = ({
   return (
     <AbsoluteFill
       style={{
-        justifyContent: "flex-end",
+        justifyContent: "center",
         alignItems: "center",
-        padding: "0 60px 300px",
+        padding: "0 60px 60px",
         direction: "rtl",
         fontFamily,
         opacity: out,
@@ -86,10 +86,8 @@ const Caption: React.FC<{ text: string; hl: string[]; frames: number }> = ({
           fontWeight: 800,
           lineHeight: 1.18,
           color: "#fff",
-          background: "rgba(0,0,0,0.42)",
-          borderRadius: 30,
-          padding: "20px 40px",
-          WebkitTextStroke: "7px rgba(0,0,0,0.55)",
+          padding: "20px 20px",
+          WebkitTextStroke: "9px rgba(0,0,0,0.6)",
           paintOrder: "stroke fill",
           textShadow: "0 6px 24px rgba(0,0,0,0.6)",
         }}
@@ -131,7 +129,7 @@ const VideoLayer: React.FC<Clip> = ({ src, frames, position }) => {
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.6) 100%)",
+            "rgba(0,0,0,0.18)",
         }}
       />
     </AbsoluteFill>
