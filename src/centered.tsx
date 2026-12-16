@@ -1,4 +1,4 @@
-import { interpolate, spring, useCurrentFrame } from "remotion";
+import { spring, useCurrentFrame } from "remotion";
 import { CREAM, ORANGE, fontFamily } from "./BellAd";
 import { HIGHLIGHT, shadow } from "./BellClipsText";
 
@@ -58,7 +58,6 @@ export const HandSub: React.FC<{
 }> = ({ text, size = 96, delay = 14, card = true, animate = true }) => {
   const frame = useCurrentFrame();
   const p = animate ? spring({ frame: frame - delay, fps: 30, config: { damping: 14 } }) : 1;
-  const sweep = animate ? interpolate(frame - delay, [10, 40], [-30, 130], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : -30;
   return (
     <div
       style={{
@@ -69,30 +68,16 @@ export const HandSub: React.FC<{
         fontSize: size,
         fontWeight: 700,
         lineHeight: 1.15,
-        padding: card ? "14px 52px 22px" : 0,
-        borderRadius: 34,
-        background: card ? "rgba(243,236,226,0.96)" : "transparent",
-        boxShadow: card ? "0 14px 40px rgba(0,0,0,0.35)" : "none",
+        padding: card ? "0 10px" : 0,
+        WebkitTextStroke: card ? "12px #f3ece2" : undefined,
+        paintOrder: "stroke fill",
+        textShadow: card ? "0 6px 22px rgba(0,0,0,0.45)" : "none",
+        strokeLinejoin: "round",
         transform: `scale(${0.7 + 0.3 * p})`,
         opacity: Math.min(1, p * 1.5),
-        position: "relative",
-        overflow: "hidden",
       }}
     >
       {text}
-      {card ? (
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: `${sweep}%`,
-            width: "18%",
-            background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent)",
-            transform: "skewX(-20deg)",
-          }}
-        />
-      ) : null}
     </div>
   );
 };
