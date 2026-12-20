@@ -10,6 +10,19 @@ import { ReelFlow, reelDuration, type ReelScene } from "./ReelFlow";
 import { LotusAd, LOTUS_AD_DURATION } from "./LotusAd";
 
 
+const LOTUS_DREAM: ReelScene[] = [
+  { src: "gong", frames: 96, title: "מקום מפלט נעים", hl: ["מפלט"], sub: "בחצר שלכם" },
+  { src: "clinic", frames: 84, title: "קליניקה", hl: ["קליניקה"] },
+  { src: "office", frames: 84, title: "משרד", hl: ["משרד"], sub: "שלא בסלון" },
+  { src: "unroll", frames: 96, title: "בלי שיפוץ, בלי הלוואה", hl: ["בלי"], sub: "ובלי שנה של אבק" },
+  { src: "ext", frames: 108, title: "אוהל לוטוס", hl: ["לוטוס"], sub: "הדרך הקצרה לחלום" },
+  { src: "interior", frames: 120, rate: 0.7, title: "תקרה גבוהה", hl: ["גבוהה"], sub: "מרחב שנושם" },
+  { src: "windows", frames: 98, rate: 0.85, title: "ואור טבעי", hl: ["טבעי"], sub: "ארבעה חלונות גדולים" },
+  { src: "ac", frames: 90, title: "פתחים לחשמל ולמזגן", hl: ["חשמל", "ולמזגן"], sub: "לשימוש בכל עונה" },
+  { src: "ext2", frames: 96, title: "קטרים 4 עד 8 מטר", hl: ["4"] },
+  { src: "therapy", frames: 102, title: "מחדר אישי", hl: ["אישי"], sub: "ועד מרחב לסדנאות" },
+];
+
 const REEL_A: ReelScene[] = [
   { src: "unroll", frames: 96, title: "קליניקה בחצר?", hl: ["קליניקה"], sub: "תוך דקות" },
   { src: "ext", frames: 96, title: "בלי בנייה", hl: ["בנייה"], sub: "ובלי שיפוץ" },
@@ -130,6 +143,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ReelC" component={ReelFlow} fps={30} width={1080} height={1920}
         durationInFrames={reelDuration(REEL_C)}
         defaultProps={{ scenes: REEL_C, endTop: "אוהל לוטוס", endMain: "החל מ-", endHl: "6,800 ₪", endSub: "לא כולל מע״מ" }} />
+      <Composition id="LotusDream" component={ReelFlow} fps={30} width={1080} height={1920}
+        durationInFrames={reelDuration(LOTUS_DREAM)}
+        defaultProps={{ scenes: LOTUS_DREAM, endTop: "אוהל לוטוס", endMain: "החל מ-", endHl: "6,800 ₪", endSub: "לא כולל מע״מ" }} />
     </>
   );
 };

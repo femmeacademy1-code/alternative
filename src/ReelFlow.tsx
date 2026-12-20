@@ -20,6 +20,7 @@ export type ReelScene = {
   title: string;
   hl?: string[];
   sub?: string;
+  rate?: number;
 };
 
 export type ReelProps = {
@@ -49,6 +50,7 @@ const Shot: React.FC<{ s: ReelScene; index: number }> = ({ s, index }) => {
       <OffthreadVideo
         src={staticFile(`clips/lotus/${s.src}.mp4`)}
         muted
+        playbackRate={s.rate ?? 1}
         style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${zoom})` }}
       />
       <AbsoluteFill
