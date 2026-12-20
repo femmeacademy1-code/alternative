@@ -138,7 +138,7 @@ const VideoLayer: React.FC<Clip> = ({ src, frames, position }) => {
 
 export const BellVoiceAd: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
-    <Audio src={staticFile("audio/vo.m4a")} />
+    <Audio src={staticFile("audio/vo-only.m4a")} />
     {CLIPS.map((c) => (
       <Sequence key={c.src} from={c.from} durationInFrames={c.frames}>
         <VideoLayer {...c} />
