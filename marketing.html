@@ -282,6 +282,7 @@ footer img{margin-inline:auto}
 </style>
 <style>.sp-b .sp-pr{margin-top:6px;font-size:15px;color:var(--orange-deep);font-weight:800;line-height:1}.sp-b[aria-checked=true] .sp-pr{color:#fff}</style>
 <style>.dot{font-weight:800;font-size:22px}.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}.strip figure{margin:0;position:relative;border-radius:26px;overflow:hidden}.strip img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.strip figcaption{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;color:#fff;font-weight:700;font-size:19px;text-align:center;background:linear-gradient(0deg,rgba(40,28,22,.7),transparent)}@media(max-width:700px){.strip{grid-template-columns:minmax(0,1fr)}.strip img{aspect-ratio:4/3}}</style>
+<style>.hero-fig video{width:100%;height:100%;object-fit:cover;display:block}</style>
 </head>
 <body data-layout="picker">
 <a class="skip-link" href="#who">דילוג לתוכן</a>
@@ -297,7 +298,7 @@ footer img{margin-inline:auto}
 <a class="btn btn-ghost" href="#how">איך זה עובד</a>
 </div>
 </div>
-<div class="hero-wrap"><figure class="hero-fig"><img src="assets/lotus-night.jpg" alt="אוהל גלמפינג מואר בלילה" style="object-position:50% 55%"></figure></div>
+<div class="hero-wrap"><figure class="hero-fig"><video src="assets/video/lotus-deck.mp4" poster="assets/video/lotus-deck.jpg" muted loop playsinline autoplay preload="auto" aria-label="סרטון: אוהל לוטוס על דק עץ" style="object-position:50% 50%"></video></figure></div>
 </section>
 
 <section class="sec" id="who">
@@ -374,4 +375,5 @@ footer img{margin-inline:auto}
 <script src="assets/cookies.js?v=1" defer></script>
 <script src="a11y-widget.js" defer data-color="#c67139" data-statement="accessibility.html"></script>
 <script>/* when the catalog is embedded in another site (iframe), open outside links (WhatsApp, the main site) in a new tab */(function(){try{if(window.self===window.top)return}catch(e){}document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener"})})();</script>
+<script>/* respect reduced motion: no autoplay */if(matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll("video[autoplay]").forEach(function(v){v.removeAttribute("autoplay");v.pause()});</script>
 </body></html>

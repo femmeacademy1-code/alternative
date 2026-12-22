@@ -398,6 +398,25 @@ footer img{margin-inline:auto}
 @media(max-width:700px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style>@media(min-width:821px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+<style>
+.cover-vids{position:absolute;inset:0;display:flex;z-index:1;background:#2b241d}
+.cover-vids video{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block;background:#2b241d}
+.cover-vids::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,.35),rgba(25,18,12,.12) 30%,rgba(25,18,12,.7))}
+.cover-vids video+video{border-inline-start:2px solid rgba(255,255,255,.55)}
+@media(max-width:700px){
+.cover-vids{inset:0 0 auto 0;height:calc(100vw*10/16);min-height:230px}
+.cover-vids video.dk{display:none}
+.cover-vids::after{background:linear-gradient(180deg,rgba(25,18,12,.45),rgba(25,18,12,0) 45%)}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var wide=matchMedia('(min-width:701px)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.cover-vids video').forEach(function(v){
+ if(v.dataset.src){if(!wide)return;v.src=v.dataset.src;v.preload='auto';v.autoplay=true}
+ if(calm){v.removeAttribute('autoplay');v.pause();return}
+ var p=v.play();if(p&&p.catch)p.catch(function(){})})});
+</script>
 </head>
 <body>
 <a class="skip-link" href="#catalogs">דילוג לתוכן</a>
@@ -422,13 +441,17 @@ footer img{margin-inline:auto}
 <a href="#talk">צור קשר</a>
 </nav>
 </header>
-<section class="cover" aria-label="פתיחה"><div class="cover-bg" aria-hidden="true"></div><img class="cover-logo" src="assets/logo-white-2.png" alt="Alternative Dream">
+<section class="cover" aria-label="פתיחה"><div class="cover-bg" aria-hidden="true"></div><div class="cover-vids" aria-hidden="true">
+<video src="assets/video/lotus-fold.mp4" poster="assets/video/lotus-fold.jpg" muted loop playsinline autoplay preload="auto"></video>
+<video src="assets/video/lotus-walk.mp4" poster="assets/video/lotus-walk.jpg" muted loop playsinline autoplay preload="auto"></video>
+<video data-src="assets/video/lotus-door.mp4" poster="assets/video/lotus-door.jpg" muted loop playsinline preload="none" class="dk"></video>
+<video data-src="assets/video/lotus-deck.mp4" poster="assets/video/lotus-deck.jpg" muted loop playsinline preload="none" class="dk"></video>
+</div><img class="cover-logo" src="assets/logo-white-2.png" alt="Alternative Dream">
 <div class="bh-in">
 <h1>לא צריך לנסוע רחוק כדי למצוא חופש</h1>
 <p>עם אוהל גלאמפינג או מבנה אלטרנטיבי, כל גינה או שטח יכולים להפוך למרחב נעים ומעורר השראה לאירוח ומגורים.</p>
 <div class="row"><a class="btn btn-primary" href="lotus.html">לקטלוג אוהלי לוטוס</a><a class="btn btn-light" href="bell.html">לקטלוג אוהלי פעמון</a></div>
 </div>
-<p class="stamp">חאן מידורה, קדם ערבה</p>
 </section>
 <div class="wrap">
 
