@@ -40,7 +40,6 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 <label>אימייל</label><input type="email" name="email" autocomplete="email">
 <label>כתובת ההתקנה *</label><input type="text" name="address" required autocomplete="street-address">
 <label>דגם וגודל האוהל</label><input type="text" name="tent" placeholder="למשל: לוטוס 5 מטר">
-<label>מספר הצעת מחיר</label><input type="text" name="quote">
 </div>
 
 <div class="card clause"><h2>1. אחריות על השטח</h2>
@@ -58,6 +57,20 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 <div class="card clause"><h2>4. מתיחת חבלים ותחזוקה שוטפת</h2>
 <p>בדיקת מתיחת החבלים והידוק שלהם הם תחזוקה שוטפת, יום־יומית, והם באחריותי לאחר ההתקנה, בייחוד בעקבות רוח, גשם ושינויי מזג אוויר.</p>
 <label class="ck"><input type="checkbox" name="c4" required>קראתי ואני מאשר/ת</label></div>
+
+<div class="card clause"><h2>אחריות יצרן: מה היא כוללת ומה לא</h2>
+<p><b>מה כלולה באחריות:</b> אחריות יצרן ל־12 חודשים מיום האספקה, לפגמים בייצור של המוצר.</p>
+<p><b>מה לא כלולה באחריות:</b></p>
+<ul style="margin:0 0 10px;padding-inline-start:22px;font-size:15.5px">
+<li>נזק שנגרם משימוש לא סביר באוהל.</li>
+<li>נזק מהקמה שלא לפי ההוראות, למשל על קרקע לא מתאימה או עם עיגון לא מספק ביתדות ובחבלים.</li>
+<li>נזק ממזג אוויר קיצוני.</li>
+<li>נזק מאש או ממקור חום, ולכן אין להדליק אש או להפעיל מקור חום בתוך האוהל או בסמוך לו.</li>
+<li>בלאי טבעי.</li>
+</ul>
+<p>חיבור חשמל או מזגן ייעשה רק על ידי חשמלאי מוסמך. הקמת האוהל כמבנה קבע או לאירוח מסחרי עשויה לחייב היתרים ורישוי מהרשויות, והאחריות לכך על הלקוח.</p>
+<p style="font-size:13.5px;color:#777">הנוסח מבוסס על סעיפי האחריות וההקמה בתקנון האתר. לשאלות: וואטסאפ 051-549-0099.</p>
+<label class="ck"><input type="checkbox" name="c5" required>קראתי והבנתי את הסבר אחריות היצרן</label></div>
 
 <div class="card"><label style="margin-top:0">חתימה *</label>
 <canvas id="sig"></canvas>
@@ -94,15 +107,15 @@ f.addEventListener('submit',async e=>{
   const payload={
     submittedAt:new Date().toISOString(),
     name:fd.get('name').trim(),phone:fd.get('phone').trim(),email:(fd.get('email')||'').trim(),
-    address:fd.get('address').trim(),tent:(fd.get('tent')||'').trim(),quote:(fd.get('quote')||'').trim(),
-    confirmed:['c1','c2','c3','c4'],signature:cv.toDataURL('image/png'),form:'customer-responsibility-v1'
+    address:fd.get('address').trim(),tent:(fd.get('tent')||'').trim(),
+    confirmed:['c1','c2','c3','c4','c5'],signature:cv.toDataURL('image/png'),form:'customer-responsibility-v1'
   };
   go.disabled=true;go.textContent='שולח...';
   try{
     if(ENDPOINT){const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw 0}
     else{
       const t=['אישור לקוח – אחריות על השטח והתקנה','שם: '+payload.name,'טלפון: '+payload.phone,'כתובת: '+payload.address,
-        payload.tent?'אוהל: '+payload.tent:'',payload.quote?'הצעת מחיר: '+payload.quote:'','אישרתי את כל ארבעת הסעיפים וחתמתי.'].filter(Boolean).join('\n');
+        payload.tent?'אוהל: '+payload.tent:'','אישרתי את כל הסעיפים, קראתי את הסבר אחריות היצרן וחתמתי.'].filter(Boolean).join('\n');
       window.open('https://wa.me/972515490099?text='+encodeURIComponent(t),'_blank');
     }
     f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0);
