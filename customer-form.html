@@ -6,8 +6,8 @@
 <style>
 :root{--g:#52725a;--b:#72544b;--o:#c46a2f;--c:#f3ece2}
 *{box-sizing:border-box}
-body{margin:0;background:var(--c);font-family:"Assistant","Arial Hebrew",Arial,sans-serif;color:#3b2f2a;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:18px 16px 60px}
+body{margin:0;overflow-x:hidden;background:var(--c);font-family:"Assistant","Arial Hebrew",Arial,sans-serif;color:#3b2f2a;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 60px;position:relative}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:4px solid var(--g);padding-bottom:12px;margin-bottom:18px}
 header img{height:54px}
 h1{margin:0;font-size:26px;color:var(--g)}
@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 
 <form id="f" novalidate>
 <div class="card">
-<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none">
 <label>שם מלא *</label><input type="text" name="name" required autocomplete="name">
 <label>טלפון *</label><input type="tel" name="phone" required autocomplete="tel" inputmode="tel">
 <label>אימייל</label><input type="email" name="email" autocomplete="email">
