@@ -21,15 +21,15 @@
   p=p.replace(/^\/alternative(?=\/)/,'');
   if(/^\/(assets|cms)\//.test(p)||/\.(png|jpe?g|webp|gif|svg|css|js|json|mp4|ico|woff2?)$/.test(p))return;      // a missing file, not an old page
   var map=[
-    [/lotus|לוטוס/,'/lotus.html'],
-    [/bell|פעמון/,'/bell.html'],
-    [/cabin|קבין|בקתה/,'/cabin.html'],
-    [/dome|geodesic|כיפ|גאודס/,'/dome.html'],
-    [/yurt|יורט/,'/yurt.html'],
-    [/terms|תקנון|תנאי|shipping|returns|משלוח|החזר/,'/terms.html'],
-    [/privacy|פרטיות/,'/privacy.html'],
-    [/accessib|נגישות/,'/accessibility.html'],
-    [/customer-form|אישור-לקוח|אישור לקוח/,'/customer-form.html']
+    [/lotus|לוטוס/,'/lotus'],
+    [/bell|פעמון/,'/bell'],
+    [/cabin|קבין|בקתה/,'/cabin'],
+    [/dome|geodesic|כיפ|גאודס/,'/dome'],
+    [/yurt|יורט/,'/yurt'],
+    [/terms|תקנון|תנאי|shipping|returns|משלוח|החזר/,'/terms'],
+    [/privacy|פרטיות/,'/privacy'],
+    [/accessib|נגישות/,'/accessibility'],
+    [/customer-form|אישור-לקוח|אישור לקוח/,'/customer-form']
   ];
   var to='/';
   for(var i=0;i<map.length;i++){if(map[i][0].test(p)){to=map[i][1];break}}
