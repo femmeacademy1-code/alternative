@@ -303,8 +303,6 @@ footer img{margin-inline:auto}
 .inc li{flex-direction:row}
 </style>
 <style>.sp-b .sp-pr{margin-top:6px;font-size:15px;color:var(--orange-deep);font-weight:800;line-height:1}.sp-b[aria-checked=true] .sp-pr{color:#fff}</style>
-<style>.hero-fig video{width:100%;height:100%;object-fit:cover;display:block}</style>
-<style>.vids{max-width:900px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}@media(max-width:700px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))!important}.vids figure:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}}</style>
 </head>
 <body data-layout="picker">
 <a class="skip-link" href="#lotus">דילוג לתוכן</a>
@@ -320,7 +318,7 @@ footer img{margin-inline:auto}
 <a class="btn btn-ghost" href="#sizes">לגדלים ולמפרט</a>
 </div>
 </div>
-<div class="hero-wrap"><figure class="hero-fig"><video src="assets/video/lotus-walk.mp4" poster="assets/video/lotus-walk.jpg" muted loop playsinline autoplay preload="auto" aria-label="סרטון: אוהל לוטוס מבחוץ ומבפנים" style="object-position:50% 50%"></video></figure></div>
+<div class="hero-wrap"><figure class="hero-fig"><img src="assets/cover-desert.jpg" alt="אוהלי לוטוס במדבר" style="object-position:50% 70%"></figure><p class="stamp-c">חאן מידורה, קדם ערבה</p></div>
 </section>
 
 <section class="sec" id="why">
@@ -343,13 +341,8 @@ footer img{margin-inline:auto}
 <span class="kicker">מבפנים</span>
 <h2 class="sec-title">כך מרגיש אוהל לוטוס מבפנים</h2>
 <div class="vids">
-<figure><video src="assets/video/lotus-reel.mp4" poster="assets/video/lotus-reel.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: אוהל לוטוס כחדר נוסף"></video></figure>
-<figure><video src="assets/video/lotus-fold.mp4" poster="assets/video/lotus-fold.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: פנים אוהל לוטוס"></video></figure>
-<figure><video src="assets/video/lotus-deck.mp4" poster="assets/video/lotus-deck.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: אוהל לוטוס על דק עץ"></video></figure>
 <figure><video src="assets/video/lotus-1.mp4" poster="assets/video/lotus-1.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: פנים אוהל לוטוס"></video></figure>
-<figure><video src="assets/video/lotus-door.mp4" poster="assets/video/lotus-door.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: כניסה לאוהל לוטוס"></video></figure>
 <figure><video src="assets/video/lotus-3.mp4" poster="assets/video/lotus-3.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: אוהל לוטוס מואר בלילה"></video></figure>
-<figure><video src="assets/video/lotus-site.mp4" poster="assets/video/lotus-site.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: מתחם עם אוהל לוטוס"></video></figure>
 <figure><video src="assets/video/lotus-4.mp4" poster="assets/video/lotus-4.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: פנים אוהל לוטוס מבודד ומרוהט"></video></figure>
 <figure><video src="assets/video/lotus-2.mp4" poster="assets/video/lotus-2.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: אוהל לוטוס בהקמה"></video></figure>
 </div>
@@ -463,5 +456,4 @@ if(calm){v.forEach(function(x){x.controls=true});return}
 if(!('IntersectionObserver' in window)){v.forEach(function(x){x.play&&x.play().catch(function(){})});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()})},{threshold:.35});v.forEach(function(x){io.observe(x)})})();
 </script>
-<script>/* respect reduced motion: no autoplay */if(matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll("video[autoplay]").forEach(function(v){v.removeAttribute("autoplay");v.pause()});</script>
 </body></html>
