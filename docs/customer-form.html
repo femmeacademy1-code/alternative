@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אישור לקוח | Alternative</title>
+<style>
+:root{--g:#52725a;--b:#72544b;--o:#c46a2f;--c:#f3ece2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c);font-family:"Assistant","Arial Hebrew",Arial,sans-serif;color:#3b2f2a;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:4px solid var(--g);padding-bottom:12px;margin-bottom:18px}
+header img{height:54px}
+h1{margin:0;font-size:26px;color:var(--g)}
+.sub{color:var(--b);font-size:15px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:15px}
+input[type=text],input[type=tel],input[type=email]{width:100%;padding:12px;border:1.5px solid #cdbfae;border-radius:10px;font:inherit;background:#fffdf9}
+input:focus{outline:2px solid var(--g);border-color:var(--g)}
+h2{font-size:17px;color:var(--o);margin:0 0 6px}
+.clause p{margin:0 0 10px;font-size:15.5px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:700;color:var(--g);cursor:pointer;margin:0}
+.ck input{width:24px;height:24px;margin-top:2px;accent-color:var(--g);flex:none}
+canvas{width:100%;height:170px;border:1.5px dashed #a99a88;border-radius:12px;background:#fffdf9;touch-action:none}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:14px;color:#777}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px}
+.link{background:none;color:var(--b);text-decoration:underline;padding:4px}
+.send{width:100%;background:var(--o);color:#fff;font-size:20px;font-weight:800;padding:16px;margin-top:6px}
+.send[disabled]{opacity:.5}
+.err{color:#b00020;font-weight:700;margin:8px 0;display:none}
+.ok{display:none;text-align:center;padding:40px 10px}
+.ok h1{color:var(--g)}
+.note{font-size:12px;color:#8a7d70;margin-top:14px}
+</style></head><body><div class="wrap">
+<header><div><h1>אישור לקוח</h1><div class="sub">אחריות על השטח, התקנה ותחזוקת האוהל</div></div><img src="logo.png" alt="AlterNative"></header>
+
+<form id="f" novalidate>
+<div class="card">
+<label>שם מלא *</label><input type="text" name="name" required autocomplete="name">
+<label>טלפון *</label><input type="tel" name="phone" required autocomplete="tel" inputmode="tel">
+<label>אימייל</label><input type="email" name="email" autocomplete="email">
+<label>כתובת ההתקנה *</label><input type="text" name="address" required autocomplete="street-address">
+<label>דגם וגודל האוהל</label><input type="text" name="tent" placeholder="למשל: לוטוס 5 מטר">
+<label>מספר הצעת מחיר</label><input type="text" name="quote">
+</div>
+
+<div class="card clause"><h2>1. אחריות על השטח</h2>
+<p>עם אישור הצעת המחיר ורכישת האוהל, אני לוקח/ת על עצמי את האחריות לשטח ההתקנה: השטח מדוד, מיושר, פנוי ונגיש לצוות ולציוד, בהתאם לגודל האוהל שהוזמן.</p>
+<label class="ck"><input type="checkbox" name="c1" required>קראתי ואני מאשר/ת</label></div>
+
+<div class="card clause"><h2>2. הגעת הצוות לשטח שאינו מוכן</h2>
+<p>אם הצוות יגיע והשטח אינו מדוד או אינו מיושר, ההכנה היא באחריותי. לא תתאפשר התקנה באותו ביקור, וביקור נוסף של הצוות יהיה בתשלום נוסף.</p>
+<label class="ck"><input type="checkbox" name="c2" required>קראתי ואני מאשר/ת</label></div>
+
+<div class="card clause"><h2>3. אישור תקינות בסיום ההתקנה</h2>
+<p>עם סיום ההתקנה, לפני שהצוות עוזב את השטח, אבדוק את האוהל ואאשר בכתב שהכול הותקן כראוי ותקין.</p>
+<label class="ck"><input type="checkbox" name="c3" required>קראתי ואני מאשר/ת</label></div>
+
+<div class="card clause"><h2>4. מתיחת חבלים ותחזוקה שוטפת</h2>
+<p>בדיקת מתיחת החבלים והידוק שלהם הם תחזוקה שוטפת, יום־יומית, והם באחריותי לאחר ההתקנה, בייחוד בעקבות רוח, גשם ושינויי מזג אוויר.</p>
+<label class="ck"><input type="checkbox" name="c4" required>קראתי ואני מאשר/ת</label></div>
+
+<div class="card"><label style="margin-top:0">חתימה *</label>
+<canvas id="sig"></canvas>
+<div class="row"><span>חתמו באצבע או בעכבר</span><button type="button" class="link" id="clr">נקה</button></div></div>
+
+<div class="err" id="err"></div>
+<button class="send" id="go" type="submit">שליחת האישור</button>
+<div class="note">הנתונים נשלחים לעסק Alternative בלבד.</div>
+</form>
+
+<div class="ok" id="ok"><h1>תודה, האישור התקבל</h1><p>העתק נשמר אצלנו. נתראה בהתקנה!</p></div>
+</div>
+<script>
+// === הגדרה: כתובת ה-webhook של ה-CRM (POST, JSON). ריק = מצב בדיקה (לא נשלח לשום מקום). ===
+const ENDPOINT = "";
+
+const cv=document.getElementById('sig'),cx=cv.getContext('2d');let drawn=false,down=false;
+function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.scale(d,d);cx.lineWidth=2.5;cx.lineCap='round';cx.strokeStyle='#2b2b2b';drawn=false}
+fit();
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y);cx.stroke();drawn=true});
+cv.addEventListener('pointermove',e=>{if(!down)return;const[x,y]=pos(e);cx.lineTo(x,y);cx.stroke()});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>down=false));
+document.getElementById('clr').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);drawn=false};
+
+const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();err.style.display='none';
+  const fail=m=>{err.textContent=m;err.style.display='block';err.scrollIntoView({block:'center'})};
+  const fd=new FormData(f);
+  for(const [k,l] of [['name','שם'],['phone','טלפון'],['address','כתובת']]) if(!String(fd.get(k)||'').trim()) return fail('נא למלא '+l);
+  if(![...f.querySelectorAll('input[type=checkbox]')].every(c=>c.checked)) return fail('יש לאשר את כל הסעיפים');
+  if(!drawn) return fail('נא לחתום');
+  const payload={
+    submittedAt:new Date().toISOString(),
+    name:fd.get('name').trim(),phone:fd.get('phone').trim(),email:(fd.get('email')||'').trim(),
+    address:fd.get('address').trim(),tent:(fd.get('tent')||'').trim(),quote:(fd.get('quote')||'').trim(),
+    confirmed:['c1','c2','c3','c4'],signature:cv.toDataURL('image/png'),form:'customer-responsibility-v1'
+  };
+  go.disabled=true;go.textContent='שולח...';
+  try{
+    if(ENDPOINT){const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw 0}
+    else console.log('TEST MODE payload',payload);
+    f.style.display='none';document.getElementById('ok').style.display='block';scrollTo(0,0);
+  }catch(_){go.disabled=false;go.textContent='שליחת האישור';fail('השליחה נכשלה, נסו שוב או פנו אלינו בוואטסאפ')}
+});
+</script></body></html>
