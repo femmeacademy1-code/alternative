@@ -35,6 +35,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 
 <form id="f" novalidate>
 <div class="card">
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <label>שם מלא *</label><input type="text" name="name" required autocomplete="name">
 <label>טלפון *</label><input type="tel" name="phone" required autocomplete="tel" inputmode="tel">
 <label>אימייל</label><input type="email" name="email" autocomplete="email">
@@ -84,8 +85,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 <div class="ok" id="ok"><h1>תודה, האישור התקבל</h1><p>העתק נשמר אצלנו. נתראה בהתקנה!</p></div>
 </div>
 <script>
-// כתובת קליטה ל-CRM (POST, JSON). כל עוד היא ריקה, השליחה פותחת הודעת וואטסאפ מוכנה לעסק (בלי החתימה).
-const ENDPOINT = "";
+// הטופס נשמר ישירות במערכת הלידים של Alternative. אם השליחה נכשלת, נפתחת הודעת וואטסאפ מוכנה לעסק כגיבוי (בלי החתימה).
+const ENDPOINT = "https://femme-cms.femmeacademy1.workers.dev/api/public/alt/intake";
 
 const cv=document.getElementById('sig'),cx=cv.getContext('2d');let drawn=false,down=false;
 function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.scale(d,d);cx.lineWidth=2.5;cx.lineCap='round';cx.strokeStyle='#2b2b2b';drawn=false}
@@ -108,12 +109,16 @@ f.addEventListener('submit',async e=>{
     submittedAt:new Date().toISOString(),
     name:fd.get('name').trim(),phone:fd.get('phone').trim(),email:(fd.get('email')||'').trim(),
     address:fd.get('address').trim(),tent:(fd.get('tent')||'').trim(),
-    confirmed:['c1','c2','c3','c4','c5'],signature:cv.toDataURL('image/png'),form:'customer-responsibility-v1'
+    confirmed:['c1','c2','c3','c4','c5'],signature:cv.toDataURL('image/png'),website:(fd.get('website')||''),form:'customer-responsibility-v1'
   };
   go.disabled=true;go.textContent='שולח...';
   try{
-    if(ENDPOINT){const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw 0}
-    else{
+    let sent=false;
+    try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const d=await r.json().catch(()=>({}));
+      if(r.ok)sent=true;else if(r.status===400)return fail(d.error||'נא לבדוק את הפרטים'),go.disabled=false,go.textContent='שליחת האישור';
+    }catch(_){}
+    if(!sent){
       const t=['אישור לקוח – אחריות על השטח והתקנה','שם: '+payload.name,'טלפון: '+payload.phone,'כתובת: '+payload.address,
         payload.tent?'אוהל: '+payload.tent:'','אישרתי את כל הסעיפים, קראתי את הסבר אחריות היצרן וחתמתי.'].filter(Boolean).join('\n');
       window.open('https://wa.me/972515490099?text='+encodeURIComponent(t),'_blank');
