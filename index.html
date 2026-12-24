@@ -403,6 +403,8 @@ footer img{margin-inline:auto}
 .cover-vids video{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block;background:#2b241d}
 .cover-vids::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,.35),rgba(25,18,12,.12) 30%,rgba(25,18,12,.7))}
 .cover-vids video+video{border-inline-start:2px solid rgba(255,255,255,.55)}
+.cover-vids video.dk{display:none}
+@media(min-width:1100px){.cover-vids video.dk{display:block}}
 @media(max-width:700px){
 .cover-vids{inset:0 0 auto 0;height:calc(100vw*10/16);min-height:230px}
 .cover-vids video.dk{display:none}
@@ -411,7 +413,7 @@ footer img{margin-inline:auto}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-var wide=matchMedia('(min-width:701px)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var wide=matchMedia('(min-width:1100px)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('.cover-vids video').forEach(function(v){
  if(v.dataset.src){if(!wide)return;v.src=v.dataset.src;v.preload='auto';v.autoplay=true}
  if(calm){v.removeAttribute('autoplay');v.pause();return}
