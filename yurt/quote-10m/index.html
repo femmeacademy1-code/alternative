@@ -203,6 +203,14 @@ footer img{margin-inline:auto}
 .ly .no2{background:var(--color-divider);color:var(--brown)}
 @media(max-width:560px){.ly{grid-template-columns:1fr;gap:10px}.ly .no{width:46px;height:46px;font-size:22px}}
 </style>
+<style>
+.dg.tenp{grid-template-columns:repeat(2,minmax(0,1fr))}.dg.tenp .g1{grid-column:span 2;aspect-ratio:16/9}.dg.tenp figure{aspect-ratio:4/3}.dg.tenp img{object-position:50% 45%}
+@media(max-width:560px){.dg.tenp{grid-template-columns:minmax(0,1fr)}.dg.tenp .g1{grid-column:auto;aspect-ratio:4/3}}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:24px auto 0;max-width:900px}
+.vids figure{margin:0;border-radius:24px;overflow:hidden;background:#2b241d;aspect-ratio:9/16;box-shadow:0 24px 40px -26px rgba(60,40,30,.5)}
+.vids video{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:700px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <header class="logo-only"><img src="../../assets/16677773.png" alt="Alternative Dream"></header>
@@ -219,18 +227,34 @@ footer img{margin-inline:auto}
 </div>
 </div>
 <div class="preview">
-<img src="../../assets/yurt-aerial.jpg" alt="יורט בשטח" width="813" height="527">
+<img src="../../assets/yurt10-out.jpg" alt="יורט בגינה" width="1400" height="1050">
 </div>
 </header>
 
 <section class="sec" id="gal" style="padding-top:0">
 <span class="kicker">כך זה נראה</span>
-<h2 class="sec-title">יורטים בשטח</h2>
-<div class="dg two">
-<figure><img src="../../assets/yurt-a.jpg" alt="יורט עם כיסוי ירוק ודלת עץ" loading="lazy"></figure>
-<figure><img src="../../assets/yurt-b.jpg" alt="יורט בשטח" loading="lazy"></figure>
+<h2 class="sec-title">היורט מבפנים ומבחוץ</h2>
+<div class="dg tenp">
+<figure class="g1"><img src="../../assets/yurt10-in-wide.jpg" alt="פנים היורט עם כורסאות ועמוד מרכזי" loading="lazy"></figure>
+<figure><img src="../../assets/yurt10-in-door.jpg" alt="מבט מהכניסה אל פנים היורט" loading="lazy"></figure>
+<figure><img src="../../assets/yurt10-in-lamp.jpg" alt="פנים היורט עם מנורות קש" loading="lazy"></figure>
+<figure><img src="../../assets/yurt10-in-chairs.jpg" alt="פנים היורט עם חלונות מקושתים" loading="lazy"></figure>
+<figure><img src="../../assets/yurt10-garden.jpg" alt="היורט בגינה" loading="lazy"></figure>
 </div>
-<p class="muted" style="font-size:14px;margin:10px 0 0;text-align:center">תמונות להמחשה של יורטים. הדגם בתמונות אינו בהכרח בגודל 10 מ׳.</p>
+<p class="muted" style="font-size:14px;margin:10px 0 0;text-align:center">תמונות להמחשה</p>
+</section>
+
+<section class="sec" id="vids" style="padding-top:0">
+<span class="kicker">בתנועה</span>
+<h2 class="sec-title">סרטונים</h2>
+<div class="vids">
+<figure><video src="../../assets/video/lotus-walk.mp4" poster="../../assets/video/lotus-walk.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: הליכה מהחוץ אל פנים היורט"></video></figure>
+<figure><video src="../../assets/video/lotus-fold.mp4" poster="../../assets/video/lotus-fold.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: בתוך היורט"></video></figure>
+<figure><video src="../../assets/video/lotus-door.mp4" poster="../../assets/video/lotus-door.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: כניסה ליורט"></video></figure>
+<figure><video src="../../assets/video/lotus-deck.mp4" poster="../../assets/video/lotus-deck.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: היורט על דק עץ"></video></figure>
+<figure><video src="../../assets/video/lotus-site.mp4" poster="../../assets/video/lotus-site.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: היורט במתחם"></video></figure>
+<figure><video src="../../assets/video/lotus-reel.mp4" poster="../../assets/video/lotus-reel.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: היורט כמרחב נוסף"></video></figure>
+</div>
 </section>
 
 <section class="sec" id="spec" style="padding-top:calc(1.5*var(--lead))">
@@ -321,4 +345,5 @@ document.getElementById('wa').href='https://wa.me/972515490099?text='+encodeURIC
 var d=new Date();document.getElementById('qdate').textContent=d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();
 })();
 </script>
+<script>(function(){var v=[].slice.call(document.querySelectorAll('.vids video'));if(!v.length)return;var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm){v.forEach(function(x){x.controls=true});return}if(!('IntersectionObserver' in window)){v.forEach(function(x){x.play&&x.play().catch(function(){})});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()})},{threshold:.35});v.forEach(function(x){io.observe(x)})})();</script>
 </body></html>
