@@ -308,6 +308,7 @@ footer img{margin-inline:auto}
 .lays button{grid-template-columns:56px minmax(0,1fr)}
 .explode .stack{height:170px}
 </style>
+<style>.mat{grid-template-columns:minmax(0,1fr)!important;max-width:760px;margin-inline:auto}</style>
 </head>
 <body>
 <header class="logo-only"><img src="../../assets/16677773.png" alt="Alternative Dream"></header>
@@ -389,7 +390,6 @@ footer img{margin-inline:auto}
 <article class="wd"><div class="art a3"></div><div class="t"><h3>כיפת צפייה בכוכבים</h3><p>כיפת PMMA בקוטר 120 ס״מ בגוון כהה, על טבעת מתכת. מכניסה אור ביום ומאפשרת לראות כוכבים בלילה.</p></div></article>
 </div>
 <div class="mat">
-<div class="explode" id="explode" aria-hidden="true"><div class="stack" id="stack"><div class="sheet s1" data-i="0"></div><div class="sheet s2" data-i="1"></div><div class="sheet s3" data-i="2"></div><div class="sheet s4" data-i="3"></div></div></div>
 <div class="lays" id="lays">
 <button type="button" data-i="0"><span class="n">1</span><span><b>שכבה חיצונית</b><span class="d">בד ויניל עמיד במשקל 850 גר׳/מ״ר: אטום, עמיד ל־UV ולאש.</span></span></button>
 <button type="button" data-i="1"><span class="n">2</span><span><b>שכבה אטומה למים</b><span class="d">בד אטום ועמיד, שמהווה מחסום מים.</span></span></button>
@@ -505,15 +505,6 @@ document.getElementById('rnd').addEventListener('click',function(){
  ['roof','wall','int'].forEach(function(g,i){var bs=st.querySelectorAll('.sw button[data-g="'+g+'"]');var b=bs[Math.floor(Math.random()*bs.length)];setTimeout(function(){set(g,b)},i*220)})});
 show();
 document.getElementById('wa').href=WA+encodeURIComponent('שלום, אני רוצה לאשר הצעת מחיר ליורט בקוטר 7 מ׳ – 55,000 ₪ ליורט, לא כולל מע״מ ולא כולל התקנה');
-/* layers: explode on view, highlight on click */
-var ex=document.getElementById('explode'),stack=document.getElementById('stack'),lays=document.getElementById('lays');
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){ex.classList.add('in');io.disconnect()}})},{threshold:.3});io.observe(ex)}else ex.classList.add('in');
-function hl(i){var sheets=stack.querySelectorAll('.sheet');stack.classList.add('hl');
- [].forEach.call(sheets,function(s){s.classList.toggle('on',s.dataset.i==i)});
- [].forEach.call(lays.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.i==i)})}
-lays.addEventListener('click',function(e){var b=e.target.closest('button');if(b)hl(b.dataset.i)});
-lays.addEventListener('mouseover',function(e){var b=e.target.closest('button');if(b)hl(b.dataset.i)});
-lays.addEventListener('mouseleave',function(){stack.classList.remove('hl');[].forEach.call(lays.querySelectorAll('button'),function(b){b.classList.remove('on')})});
 })();
 </script>
 </body></html>
