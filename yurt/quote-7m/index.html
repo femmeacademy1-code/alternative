@@ -271,6 +271,8 @@ footer img{margin-inline:auto}
 .lays .n{width:44px;height:44px;border-radius:50%;background:var(--orange-deep);color:var(--color-bg);display:grid;place-items:center;font-size:22px;font-family:var(--he-head)}
 .lays b{display:block;font-size:19px;color:var(--brown)}.lays span.d{display:block;font-size:15.5px;line-height:1.45}
 @media(max-width:860px){.mat{grid-template-columns:minmax(0,1fr)}}
+.explode{overflow:hidden;isolation:isolate}
+@media(max-width:860px){.explode{height:400px;margin-top:10px}.explode .stack{width:min(70%,260px);height:150px;top:20px}.explode.in .stack{--gap:44px}.mat{gap:8px}}
 .wood{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
 .wd{border-radius:24px;overflow:hidden;background:var(--color-surface);box-shadow:0 18px 32px -24px rgba(60,40,30,.5);transition:transform .3s}
 .wd:hover{transform:translateY(-6px)}
