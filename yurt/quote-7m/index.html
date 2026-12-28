@@ -295,6 +295,19 @@ footer img{margin-inline:auto}
 .pick b{font-size:19px}.lays b{font-size:21px}.wd h3{font-size:23px}
 .lyimg+.muted,.sec-title+.muted{font-size:18px}
 </style>
+<style>
+.s1{--bg:url(../../assets/y7sw/f-out.jpg) center/cover;--pat:none}
+.s2{--bg:url(../../assets/y7sw/f-wp.jpg) center/cover;--pat:none}
+.s3{--bg:url(../../assets/y7sw/f-wool.jpg) center/cover;--pat:none}
+.s4{--bg:url(../../assets/y7sw/f-in.jpg) center/cover;--pat:none}
+.lays button:nth-child(1) .n{background:url(../../assets/y7sw/f-out.jpg) center/cover}
+.lays button:nth-child(2) .n{background:url(../../assets/y7sw/f-wp.jpg) center/cover}
+.lays button:nth-child(3) .n{background:url(../../assets/y7sw/f-wool.jpg) center/cover}
+.lays button:nth-child(4) .n{background:url(../../assets/y7sw/f-in.jpg) center/cover}
+.lays .n{width:56px;height:56px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);font-weight:700;box-shadow:0 0 0 2px #fff}
+.lays button{grid-template-columns:56px minmax(0,1fr)}
+.explode .stack{height:170px}
+</style>
 </head>
 <body>
 <header class="logo-only"><img src="../../assets/16677773.png" alt="Alternative Dream"></header>
@@ -317,49 +330,42 @@ footer img{margin-inline:auto}
 <span class="kicker">צבעים</span>
 <h2 class="sec-title">בחרו צבעים וראו את היורט</h2>
 <div class="studio" id="studio">
-<div class="ystage"><svg viewBox="0 0 640 440" role="img" aria-label="הדמיה של יורט שאפשר לצבוע">
+<div class="ystage"><svg viewBox="0 0 760 560" role="img" aria-label="הדמיה של יורט שאפשר לצבוע">
 <defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8c9"/><stop offset=".62" stop-color="#e9e2d3"/><stop offset="1" stop-color="#f1e6d0"/></linearGradient>
-<radialGradient id="sunr" cx=".8" cy=".22" r=".6"><stop offset="0" stop-color="#fff4d6" stop-opacity=".95"/><stop offset=".45" stop-color="#fff4d6" stop-opacity=".25"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
-<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9a6a"/><stop offset="1" stop-color="#5f6d45"/></linearGradient>
-<linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9a96"/><stop offset="1" stop-color="#a9b3a8"/></linearGradient>
-<linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8268"/><stop offset="1" stop-color="#8c9a77"/></linearGradient>
-<linearGradient id="rsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
-<linearGradient id="wsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity=".14"/><stop offset=".62" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
-<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe0e6"/><stop offset="1" stop-color="#6f8d99"/></linearGradient>
-<linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7048"/><stop offset="1" stop-color="#6e4d2f"/></linearGradient>
-<linearGradient id="shg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter><filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bfcd"/><stop offset=".7" stop-color="#ece5d6"/><stop offset="1" stop-color="#f3ead6"/></linearGradient>
+<radialGradient id="sunr" cx=".8" cy=".2" r=".6"><stop offset="0" stop-color="#fff4d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97a374"/><stop offset="1" stop-color="#66744a"/></linearGradient>
+<linearGradient id="rsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+<linearGradient id="wsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".3" stop-color="#fff" stop-opacity=".14"/><stop offset=".65" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".44"/></linearGradient>
+<linearGradient id="wfade" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<linearGradient id="shg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter><filter id="blur6"><feGaussianBlur stdDeviation="7"/></filter>
 <filter id="weave" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 -.18"/></filter>
-<clipPath id="roofClip"><path d="M92 262 L320 118 Q330 114 340 118 L548 262 Q320 292 92 262 Z"/></clipPath>
-<clipPath id="wallClip"><path d="M118 258 L118 322 Q320 350 522 322 L522 258 Q320 282 118 258Z"/></clipPath>
+<clipPath id="roofClip"><path d="M355 45 L500 45 L818 296 L35 296Z"/></clipPath>
+<clipPath id="wallClip"><path d="M35 296 L818 296 L820 575 Q428 640 33 575Z"/></clipPath>
+<clipPath id="doorClip"><rect x="333" y="303" width="184" height="312"/></clipPath>
 </defs>
-<rect width="640" height="440" fill="url(#sky)"/>
-<rect width="640" height="440" fill="url(#sunr)"/>
-<path d="M0 262 Q110 214 230 246 T470 236 T640 252 V330 H0Z" fill="url(#hill1)" filter="url(#blur2)" opacity=".85"/>
-<path d="M0 290 Q150 250 300 280 T640 272 V340 H0Z" fill="url(#hill2)" filter="url(#blur2)"/>
-<g filter="url(#blur2)" fill="#3f5236" opacity=".85"><ellipse cx="38" cy="276" rx="26" ry="44"/><ellipse cx="82" cy="288" rx="22" ry="34"/><ellipse cx="596" cy="272" rx="28" ry="48"/><ellipse cx="552" cy="290" rx="20" ry="32"/></g>
-<path d="M0 332 Q160 312 320 334 T640 326 V440 H0Z" fill="url(#gr)"/>
-<ellipse cx="320" cy="360" rx="268" ry="22" fill="#1d1a10" opacity=".28" filter="url(#blur6)"/>
-<path d="M96 326 L544 326 L566 346 Q320 388 74 346 Z" fill="url(#deck)"/>
-<g stroke="#4f3720" stroke-opacity=".5" stroke-width="1.2" fill="none"><path d="M88 336 Q320 368 552 336"/><path d="M80 346 Q320 382 560 346"/><path d="M130 326 L112 345M200 330 L190 353M280 332 L276 358M360 332 L364 358M440 330 L450 353M510 326 L528 345"/></g>
-<path d="M96 326 L544 326" stroke="#4f3720" stroke-width="2"/>
-<path class="fab" id="wallF" d="M118 258 L118 322 Q320 350 522 322 L522 258 Q320 282 118 258Z"/>
-<g clip-path="url(#wallClip)"><rect x="110" y="250" width="420" height="110" filter="url(#weave)" opacity=".55"/>
-<rect x="118" y="250" width="404" height="110" fill="url(#wsh)"/>
-<g stroke="#000" stroke-opacity=".12" stroke-width="1.6"><path d="M176 264V336M232 270V342M274 272V344M366 272V344M408 270V342M464 264V336"/></g>
-<path d="M118 312 Q320 340 522 312" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="3"/></g>
-<g><rect x="167" y="272" width="46" height="46" rx="2" fill="#7a5530"/><rect x="170" y="275" width="40" height="40" fill="url(#glass)"/><path d="M190 275V315M170 295H210" stroke="#7a5530" stroke-width="2.4"/><path d="M170 275 L210 275 L170 315Z" fill="#fff" opacity=".12"/></g><g><rect x="223" y="272" width="46" height="46" rx="2" fill="#7a5530"/><rect x="226" y="275" width="40" height="40" fill="url(#glass)"/><path d="M246 275V315M226 295H266" stroke="#7a5530" stroke-width="2.4"/><path d="M226 275 L266 275 L226 315Z" fill="#fff" opacity=".12"/></g><g><rect x="371" y="272" width="46" height="46" rx="2" fill="#7a5530"/><rect x="374" y="275" width="40" height="40" fill="url(#glass)"/><path d="M394 275V315M374 295H414" stroke="#7a5530" stroke-width="2.4"/><path d="M374 275 L414 275 L374 315Z" fill="#fff" opacity=".12"/></g><g><rect x="427" y="272" width="46" height="46" rx="2" fill="#7a5530"/><rect x="430" y="275" width="40" height="40" fill="url(#glass)"/><path d="M450 275V315M430 295H470" stroke="#7a5530" stroke-width="2.4"/><path d="M430 275 L470 275 L430 315Z" fill="#fff" opacity=".12"/></g>
-<g><rect x="281" y="276" width="78" height="66" rx="2" fill="#7a5530"/><rect x="287" y="282" width="30" height="54" fill="url(#glass)"/><rect x="323" y="282" width="30" height="54" fill="url(#glass)"/><path d="M302 282V336M338 282V336M287 306H353" stroke="#7a5530" stroke-width="2.2"/><rect x="319" y="304" width="2" height="12" fill="#e7cf99"/><path d="M287 282 L317 282 L287 336Z M323 282 L353 282 L323 336Z" fill="#fff" opacity=".1"/></g>
-<path d="M276 276 H364 L358 270 H282 Z" fill="#5a3a1c"/><rect x="276" y="342" width="88" height="7" fill="#7d5732"/>
-<path class="fab" id="roofF" d="M92 262 L320 118 Q330 114 340 118 L548 262 Q320 292 92 262 Z"/>
-<g clip-path="url(#roofClip)"><rect x="80" y="100" width="480" height="200" filter="url(#weave)" opacity=".5"/>
-<path d="M92 262 L320 118 L548 262 Q320 292 92 262 Z" fill="url(#rsh)"/>
-<g stroke="#000" stroke-opacity=".14" stroke-width="1.3"><path d="M326 116 L132 270"/><path d="M326 116 L196 278"/><path d="M326 116 L260 284"/><path d="M326 116 L328 288"/><path d="M326 116 L394 284"/><path d="M326 116 L458 278"/><path d="M326 116 L520 270"/></g>
-<rect class="shim" x="200" y="100" width="80" height="200" fill="url(#shg)" transform="skewX(-18)"/></g>
-<path d="M92 262 Q320 292 548 262" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3"/>
-<path d="M92 262 Q320 296 548 262 L548 268 Q320 302 92 268Z" fill="#000" opacity=".1"/>
-<ellipse cx="327" cy="118" rx="26" ry="8" fill="#1d2a31" opacity=".78"/><ellipse cx="327" cy="116" rx="26" ry="7.4" fill="#4c6671" opacity=".85"/><ellipse class="twk" cx="318" cy="114" rx="9" ry="2" fill="#fff" opacity=".5"/>
+<rect width="760" height="560" fill="url(#sky)"/><rect width="760" height="560" fill="url(#sunr)"/>
+<path d="M0 330 Q130 275 280 312 T560 300 T760 318 V420 H0Z" fill="#8c9c92" filter="url(#blur2)" opacity=".75"/>
+<path d="M0 372 Q180 326 360 360 T760 350 V440 H0Z" fill="#74866a" filter="url(#blur2)"/>
+<path d="M0 420 Q190 398 380 424 T760 414 V560 H0Z" fill="url(#gr)"/>
+<ellipse cx="380" cy="500" rx="300" ry="26" fill="#1d1a10" opacity=".3" filter="url(#blur6)"/>
+<g transform="translate(80 40) scale(.7)">
+<image href="../../assets/y7-wood.jpg" width="856" height="645" style="mix-blend-mode:multiply"/>
+<path class="fab" id="wallF" d="M35 296 L818 296 L820 575 Q428 640 33 575Z"/>
+<g clip-path="url(#wallClip)"><rect x="30" y="290" width="800" height="360" filter="url(#weave)" opacity=".55"/>
+<rect x="30" y="290" width="800" height="360" fill="url(#wsh)"/><rect x="30" y="290" width="800" height="360" fill="url(#wfade)"/>
+<g stroke="#000" stroke-opacity=".1" stroke-width="2.4"><path d="M130 296V600M230 296V610M330 296V620M525 296V620M625 296V610M725 296V600"/></g></g>
+<image href="../../assets/y7-wood.jpg" width="856" height="645" clip-path="url(#doorClip)"/>
+<path d="M30 296 L822 296" stroke="#000" stroke-opacity=".25" stroke-width="5"/>
+<path class="fab" id="roofF" d="M355 45 L500 45 L818 296 L35 296Z"/>
+<g clip-path="url(#roofClip)"><rect x="30" y="40" width="800" height="262" filter="url(#weave)" opacity=".5"/>
+<rect x="30" y="40" width="800" height="262" fill="url(#rsh)"/>
+<g stroke="#000" stroke-opacity=".16" stroke-width="2"><path d="M365 45 L60 296"/><path d="M374 45 L108 296"/><path d="M382 45 L156 296"/><path d="M390 45 L204 296"/><path d="M398 45 L252 296"/><path d="M406 45 L300 296"/><path d="M414 45 L348 296"/><path d="M423 45 L396 296"/><path d="M431 45 L444 296"/><path d="M439 45 L492 296"/><path d="M447 45 L540 296"/><path d="M455 45 L588 296"/><path d="M463 45 L636 296"/><path d="M472 45 L684 296"/><path d="M480 45 L732 296"/><path d="M488 45 L780 296"/></g>
+<rect class="shim" x="260" y="30" width="110" height="280" fill="url(#shg)" transform="skewX(-18)"/></g>
+<path d="M35 296 L818 296 L818 308 L35 308Z" fill="#000" opacity=".12" clip-path="url(#wallClip)"/>
+<ellipse cx="428" cy="46" rx="75" ry="12" fill="#1d2a31" opacity=".78"/><ellipse cx="428" cy="43" rx="74" ry="10" fill="#4c6671" opacity=".85"/><ellipse class="twk" cx="400" cy="40" rx="26" ry="3.4" fill="#fff" opacity=".5"/>
+</g>
 </svg></div>
 <div class="panel">
 <h3>הצבעים שלכם</h3>
