@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<script>
+/* auto-refresh: if a newer version of this page was published, reload once so no ?v= trick is needed */
+(function(){try{if(location.protocol==='file:')return;
+var k='ad-ver:'+location.pathname,g='ad-rl:'+location.pathname;
+fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+ if(!t)return;var h=0,i;for(i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))|0}
+ var old=localStorage.getItem(k);localStorage.setItem(k,String(h));
+ if(old&&old!==String(h)&&!sessionStorage.getItem(g)){sessionStorage.setItem(g,'1');location.reload()}
+}).catch(function(){})}catch(e){}})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הצעת מחיר – יורט בקוטר 7 מ׳ | Alternative Dream</title>
+<meta name="description" content="הצעת מחיר ליורט בקוטר 7 מ׳, עם בחירת צבעים ומפרט חומרים.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3ece2">
+<link rel="stylesheet" href="../../assets/site.css?v=5">
+<style>
+.q-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(20px,4vw,48px) 0}
+.q-hero h1{font-size:clamp(32px,4.4vw,54px);line-height:1.08;margin:0}
+.q-hero h1 em{font-style:normal;color:var(--orange-deep)}
+.q-hero .lead{font-size:clamp(17px,1.7vw,21px);line-height:1.6;margin:16px 0 0;color:var(--orange-deep);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.chips li{background:color-mix(in srgb,var(--orange) 14%,var(--color-bg));color:var(--brown);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.q-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:14px}
+.q-meta b{display:block;color:var(--orange-deep);font-size:12px;letter-spacing:.04em}
+.viewer{position:relative;border-radius:28px;background:radial-gradient(120% 90% at 50% 30%,#fbf6ee 0%,#efe3d1 70%,#e6d6bf 100%);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.viewer.drag{cursor:grabbing}
+.stage{height:clamp(380px,44vw,520px);perspective:1500px;perspective-origin:50% 38%;display:flex;align-items:center;justify-content:center}
+.world{position:relative;width:0;height:0;transform-style:preserve-3d;transform:translateY(40px) rotateX(-22deg) rotateY(-32deg) scale(var(--zoom,1.45))}
+.world *{transform-style:preserve-3d;box-sizing:border-box}
+.shadow{position:absolute;left:-190px;top:-185px;width:380px;height:370px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,25,.28),rgba(60,40,25,0));transform:translateY(2px) rotateX(90deg)}
+.f{position:absolute;backface-visibility:visible;transition:opacity .5s}
+.floor{left:-120px;top:-150px;width:240px;height:300px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%,rgba(0,0,0,.06)),repeating-linear-gradient(90deg,transparent 0 119px,rgba(90,85,78,.28) 119px 120px),#a9b0ad;transform:rotateX(90deg)}
+.fab-f{background:#f7eddc}
+.wall-end{width:240px;height:168px;left:-120px;top:-168px}
+.wall-side{width:300px;height:90px;left:-150px;top:-90px}
+.roof{width:146px;height:304px;left:0;top:-152px;transform-origin:0 50%}
+.roof.r{background:linear-gradient(90deg,#f3e6cf,#ecdcc0);transform:translateY(-168px) rotateZ(33deg) rotateX(90deg)}
+.roof.l{background:linear-gradient(270deg,#e4d3b6,#dcc9aa);transform:translateY(-168px) scaleX(-1) rotateZ(33deg) rotateX(90deg)}
+.roof::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 60px,rgba(120,90,60,.12) 60px 61px)}
+.wend-front{transform:translateZ(150px);background:#f7eddc}
+.wend-back{transform:translateZ(-150px) rotateY(180deg);background:#efe2cb}
+.wside-r{transform:rotateY(90deg) translateZ(120px);background:#f1e4cd}
+.wside-l{transform:rotateY(-90deg) translateZ(120px);background:#e9dcc3}
+.win i{position:absolute;left:60px;top:18px;width:40px;height:46px;background:repeating-linear-gradient(45deg,#8fa3a3 0 2px,#a9bbb9 2px 4px);border:3px solid #c9b48f;border-radius:3px}
+.bar{position:absolute;background:#a3aeb1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);opacity:0;transition:opacity .5s;pointer-events:none}
+.world.m-frame .bar,.world.m-int .bar{opacity:1}
+.world.m-frame .fab-f{opacity:.06}
+.world.m-int .roof,.world.m-int .wend-front,.world.m-int .wside-r{opacity:0}
+.world.m-int .wend-back,.world.m-int .wside-l{opacity:.95}
+.furn .f{opacity:0;transition:opacity .5s}
+.world.m-int .furn .f{opacity:1}
+.world.m-fab .furn .f{opacity:0}
+.world.m-fab .furn .door-peek{opacity:1}
+.v-ui{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
+.v-ui .seg-opt{font-size:14px;padding:8px 14px}
+.v-hint{position:absolute;top:14px;inset-inline:0;text-align:center;font-size:13px;color:var(--brown);opacity:.85;pointer-events:none}
+.v-ui .tool{display:flex;gap:8px}
+.badge-sim{position:absolute;top:12px;inset-inline-start:14px;font-size:12px;background:#fff8;border-radius:999px;padding:4px 10px;color:var(--brown)}
+.specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px;align-items:start}
+.spec-t{width:100%;border-collapse:collapse;background:var(--color-surface);border-radius:20px;overflow:hidden}
+.spec-t th,.spec-t td{padding:14px 18px;text-align:start;border-bottom:1px solid var(--color-divider);vertical-align:top}
+.spec-t th{width:38%;color:var(--orange-deep);font-weight:600}
+.spec-t tr:last-child>*{border-bottom:0}
+.draw{background:var(--color-surface);border-radius:20px;padding:18px}
+.draw svg{width:100%;height:auto;display:block}
+.draw figcaption{font-size:13px;margin-top:6px;text-align:center}
+.draw text{font-family:var(--he-body);font-size:13px;fill:var(--brown);font-weight:600}
+.price-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--color-surface);border-radius:28px;padding:clamp(22px,4vw,48px)}
+.price-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.price-card li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.price-card li svg{flex:none;color:var(--color-accent);margin-top:3px}
+.amount{font-family:var(--he-head);font-size:clamp(40px,6vw,68px);color:var(--orange-deep);line-height:1}
+.amount small{font-size:.35em;color:var(--brown)}
+.save{display:inline-block;margin-top:12px;background:var(--color-accent);color:var(--color-bg);padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.disc{width:100%;border-collapse:collapse;margin-top:18px;background:var(--color-bg);border-radius:16px;overflow:hidden;font-size:15px}
+.disc th,.disc td{padding:11px 12px;text-align:center;border-bottom:1px solid var(--color-divider)}
+.disc thead th{font-size:12px;color:var(--brown);font-weight:600}
+.disc tbody th{text-align:start;font-weight:600;color:var(--brown)}
+.disc s{opacity:.6}
+.disc .off td,.disc .off th{color:var(--orange-deep)}
+.disc .hd th{background:color-mix(in srgb,var(--orange) 12%,var(--color-bg));color:var(--orange-deep);text-align:start;font-size:15px}
+.disc .sub td,.disc .sub th{border-bottom:0}
+.disc td{text-align:center;white-space:nowrap}
+@media (max-width:560px){.disc{font-size:13px}.disc th,.disc td{padding:9px 3px}.disc tbody th{width:25%;font-size:13px}.disc thead th{font-size:11px}}
+.disc .tot td,.disc .tot th{background:color-mix(in srgb,var(--color-accent) 14%,var(--color-bg));font-weight:700;border-bottom:0}
+.price-note{font-size:14px;margin-top:10px}
+.pc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:24px}
+.gal figure{margin:0;border-radius:24px;overflow:hidden;background:var(--color-surface)}
+.gal2 img{aspect-ratio:3/2}
+.gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:560px){.gal2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.q-hero,.specs,.price-card{grid-template-columns:minmax(0,1fr)}.v-ui{justify-content:center}}
+main,.wrap{font-size:18px}
+.q-hero .lead{font-size:clamp(19px,1.9vw,23px)}
+.chips li{font-size:17px}.q-meta{font-size:16px}.q-meta b{font-size:13px}
+.spec-t{font-size:18px}.price-card li{font-size:18px}.disc{font-size:17px}.disc thead th{font-size:13px}.price-note{font-size:16px}.save{font-size:16px}
+.draw text{font-size:15px}.gal+p,.sec p.muted{font-size:15px!important}
+@media print{.nav,.fab,.v-ui,.pc-actions{display:none}}
+</style>
+<style>
+.q-hero{grid-template-columns:minmax(0,1fr);gap:28px}.q-hero .preview{order:-1}.q-hero .preview img{max-height:78vh;object-fit:cover}
+.preview{border-radius:26px;overflow:hidden;background:#efe3d1;position:relative}
+.preview img{display:block;width:100%;height:auto}
+.preview .btn{position:absolute;inset-inline-start:14px;bottom:14px}
+.qty{width:100%;border-collapse:collapse;background:var(--color-surface);border-radius:20px;overflow:hidden}
+.qty th,.qty td{padding:13px 16px;text-align:start;border-bottom:1px solid var(--color-divider);vertical-align:top}
+.qty th{color:var(--orange-deep);font-weight:600;font-size:15px}
+.qty td.n{text-align:center;white-space:nowrap}
+.qty tr:last-child>*{border-bottom:0}
+.qty tr.tot td,.qty tr.tot th{font-weight:800;background:color-mix(in srgb,var(--color-accent) 14%,var(--color-surface))}
+.tw{overflow-x:auto;border-radius:20px}
+</style>
+<style>
+/* WhatsApp stays pinned at the TOP of every page; the accessibility button stays at the bottom */
+.fab{top:12px!important;bottom:auto!important;left:12px!important;right:auto!important;z-index:60!important;animation:none!important;padding:9px 16px!important;font-size:15px!important;gap:6px!important}
+@media(max-width:700px){.fab{top:8px!important;left:8px!important;padding:7px 13px!important;font-size:14px!important}}
+</style>
+<style>
+.fab.fab-ic{width:46px;height:46px;min-height:0;padding:0!important;border-radius:50%!important;display:grid;place-items:center;background:#fff!important;border:2px solid #fff;box-shadow:0 8px 20px -6px rgba(30,70,40,.55)}
+.fab.fab-ic:hover{transform:scale(1.08)}
+@media(max-width:700px){.fab.fab-ic{width:42px;height:42px}.fab.fab-ic svg{width:30px;height:30px}}
+</style>
+<style>
+/* sticky floating pair: WhatsApp + accessibility, top-left, on every page (header itself is NOT sticky) */
+.fab.fab-ic{top:10px!important;left:10px!important;bottom:auto!important;right:auto!important}
+html .fda-btn{opacity:1!important;pointer-events:auto!important;top:10px!important;bottom:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important;left:64px!important;right:auto!important;z-index:61!important;width:46px!important;height:46px!important;box-shadow:0 8px 20px -6px rgba(60,40,30,.5)!important}
+html .fda-panel{top:64px!important;bottom:auto!important;left:10px!important;right:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important;max-height:calc(100vh - 80px)!important}
+@media(max-width:700px){.fab.fab-ic{width:40px!important;height:40px!important;top:8px!important;left:8px!important}html .fda-btn{width:40px!important;height:40px!important;top:8px!important;left:56px!important}html .fda-panel{top:56px!important;left:8px!important}}
+</style>
+<style>
+/* centered bullet lists */
+.fit{text-align:center}
+.fit h4{text-align:center}
+.fit ul{padding:0!important;margin-inline:auto;display:grid;justify-items:center;gap:8px}
+.fit li{text-align:center;display:block;max-width:34em;padding-inline:0!important}
+.fit li::before{position:static!important;display:inline-block;vertical-align:middle;margin-inline-end:10px;transform:none!important}
+.features{justify-content:center!important;text-align:center}
+.inc>div:first-child{text-align:center}
+.inc ul{padding:0!important;display:grid;justify-items:center;gap:10px;max-width:none!important}
+.inc li{justify-content:center;text-align:center;display:flex;align-items:center;gap:10px}
+.m-head{text-align:center}
+.m-head .features{justify-content:center}
+.price-card ul{justify-items:center}
+.price-card li{justify-content:center;text-align:center}
+.chips{justify-content:center}
+</style>
+<style>
+/* centered headings + bullets on every screen size */
+h1,h2,h3,.sec-title,.kicker,.m-head,.m-head>*,.fit h4,.home-hero>div,.hero>div,.sp-q{text-align:center!important}
+.hero .row,.home-hero .row,.cover .row,.bell-hero .row{justify-content:center!important}
+.hero h2,.home-hero h2,.hero p,.home-hero p{margin-inline:auto}
+.why-item,.why-item h3,.why-item p{text-align:center!important}
+.why-item .dot{margin-inline:auto}
+.features,.chips,.thumbs,.sp-btns{justify-content:center!important}
+.fit,.fit ul,.fit li,.inc>div:first-child,.inc li,.price-card li{text-align:center!important}
+.fit ul,.inc ul,.price-card ul{padding:0!important;display:grid!important;justify-items:center!important}
+.fit li,.inc li,.price-card li{justify-content:center!important;max-width:34em}
+.cover h1,.cover p,.bell-hero h1,.bell-hero p{text-align:center!important;margin-inline:auto!important}
+.cover .bh-in,.bell-hero .bh-in{text-align:center}
+.cover h1{max-width:20ch}
+.faq summary{justify-content:space-between;text-align:start}
+.wa-band{text-align:center;justify-content:center!important}
+.wa-band>div{text-align:center}
+.sizepick .sp-head{justify-content:center!important;text-align:center}
+.sp-card{text-align:center}
+.sp-card dl div{text-align:center}
+@media(max-width:700px){
+.hero,.home-hero{text-align:center}
+.hero h1,.home-hero h1{text-align:center!important}
+.cat .in{text-align:center;justify-items:center}
+.whyus h2,.whyus .wcol{text-align:center}
+.talk,.team{text-align:center}
+.wa-band{flex-direction:column!important;align-items:center!important}
+.wa-band .btn{width:100%}
+footer{text-align:center!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center}
+footer img{margin-inline:auto}
+.legal-links,.footer-legal{justify-content:center!important}
+}
+</style>
+<style>.logo-only{display:flex;justify-content:center;padding:18px 0 4px}.logo-only img{height:clamp(84px,12vw,120px);width:auto}</style>
+<style>.tw{overflow:visible!important}.tw table,.spec-t,.disc{min-width:0!important;width:100%!important;table-layout:fixed}.spec-t th{width:30%}.spec-t th,.spec-t td,.disc th,.disc td{overflow-wrap:anywhere;word-break:normal}@media(max-width:560px){.spec-t th,.spec-t td{padding:11px 12px;font-size:16px}.disc th,.disc td{padding:9px 6px;font-size:14px}.disc td{white-space:normal}.spec-t th{width:34%}}</style>
+<style>.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.dg figure{margin:0;border-radius:22px;overflow:hidden;background:var(--color-surface);aspect-ratio:4/5}.dg .g1{grid-column:span 3;aspect-ratio:16/8}.dg img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:700px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}.dg .g1{grid-column:span 2;aspect-ratio:16/10}.dg figure:nth-child(4){grid-column:span 2;aspect-ratio:16/10}}</style>
+<style>.dg.two{grid-template-columns:repeat(2,minmax(0,1fr))}.dg.two figure{aspect-ratio:4/5}@media(max-width:560px){.dg.two{grid-template-columns:minmax(0,1fr)}}</style>
+<style>
+.layers{display:grid;gap:14px;margin-top:24px}
+.ly{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start;background:var(--color-surface);border-radius:22px;padding:20px 22px}
+.ly .no{width:56px;height:56px;border-radius:50%;background:var(--orange-deep);color:var(--color-bg);display:grid;place-items:center;font-family:var(--he-head);font-size:26px}
+.ly h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 4px;text-align:start!important;color:var(--brown)}
+.ly .pos{font-size:15px;color:var(--orange-deep);font-weight:600;margin-bottom:6px}
+.ly p{margin:0;font-size:17px;line-height:1.6}
+.ly .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:0;list-style:none}
+.ly .tags li{background:color-mix(in srgb,var(--orange) 14%,var(--color-bg));color:var(--brown);padding:5px 12px;border-radius:999px;font-weight:600;font-size:15px}
+.ly.off{background:transparent;border:2px dashed var(--color-divider);opacity:.9}
+.ly.off .no{background:transparent;border:2px dashed var(--brown);color:var(--brown)}
+.ly .st{display:inline-block;margin-top:10px;font-weight:700;font-size:15px;border-radius:999px;padding:4px 12px}
+.ly .yes{background:var(--color-accent);color:var(--color-bg)}
+.ly .no2{background:var(--color-divider);color:var(--brown)}
+@media(max-width:560px){.ly{grid-template-columns:1fr;gap:10px}.ly .no{width:46px;height:46px;font-size:22px}}
+</style>
+<style>
+.dg.tenp{grid-template-columns:repeat(2,minmax(0,1fr))}.dg.tenp .g1{grid-column:span 2;aspect-ratio:16/9}.dg.tenp figure{aspect-ratio:4/3}.dg.tenp img{object-position:50% 45%}
+@media(max-width:560px){.dg.tenp{grid-template-columns:minmax(0,1fr)}.dg.tenp .g1{grid-column:auto;aspect-ratio:4/3}}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:24px auto 0;max-width:900px}
+.vids figure{margin:0;border-radius:24px;overflow:hidden;background:#2b241d;aspect-ratio:9/16;box-shadow:0 24px 40px -26px rgba(60,40,30,.5)}
+.vids video{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:700px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.q-hero .preview.dgm{max-width:640px;margin-inline:auto;background:#fff}
+.q-hero .preview.dgm img{max-height:none;object-fit:contain}
+.lyimg{margin:22px auto 4px;max-width:760px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 22px 40px -28px rgba(60,40,30,.45)}
+.lyimg img{display:block;width:100%;height:auto}
+</style>
+<style>.vids.wide{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}.vids.wide figure{aspect-ratio:16/9}@media(max-width:700px){.vids.wide{grid-template-columns:minmax(0,1fr)}}</style>
+<style>
+/* ---- 7m yurt quote: color studio, materials, commitment ---- */
+.studio{--roof:#e6dcc3;--wall:#e6dcc3;--int:#efe3c8;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:26px}
+.ystage{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#bfe0ee,#f6ead8);box-shadow:0 26px 44px -28px rgba(60,40,30,.5)}
+.ystage svg{display:block;width:100%;height:auto}
+.ystage .fab{transition:fill .75s cubic-bezier(.4,0,.2,1)}
+#roofF{fill:var(--roof)}#wallF{fill:var(--wall)}
+.pulse{animation:pls .9s ease}
+@keyframes pls{0%{filter:brightness(1)}35%{filter:brightness(1.35) saturate(1.3)}100%{filter:brightness(1)}}
+.cloud{animation:drift 60s linear infinite}.cloud.c2{animation-duration:90s;animation-delay:-30s}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(720px)}}
+.sunc{animation:glow 5s ease-in-out infinite;transform-origin:520px 70px}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.85;transform:scale(1.12)}}
+.shim{animation:shim 5.5s ease-in-out infinite}
+@keyframes shim{0%{transform:translateX(-340px)}55%,100%{transform:translateX(340px)}}
+.twk{animation:twk 3s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.5}50%{opacity:1}}
+.panel{background:var(--color-surface);border-radius:26px;padding:clamp(18px,2.4vw,28px);display:grid;gap:18px}
+.panel h3{margin:0;font-size:clamp(22px,2.4vw,28px);text-align:start!important}
+.pick{display:grid;gap:8px}
+.pick b{font-size:16px;color:var(--orange-deep)}
+.sw{display:flex;flex-wrap:wrap;gap:9px}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:transform .2s,border-color .2s;padding:0}
+.sw button:hover{transform:scale(1.14)}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--orange-deep);transform:scale(1.1)}
+.sw button:focus-visible{outline:3px solid var(--orange-deep);outline-offset:3px}
+.sel{font-size:17px;line-height:1.6}
+.sel span{font-weight:700;color:var(--brown)}
+.inside{display:flex;gap:14px;align-items:center}
+.inside svg{width:96px;height:96px;flex:none;border-radius:50%;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.inside small{font-size:14px;color:var(--brown);line-height:1.5}
+.studio-note{font-size:14px;color:var(--brown);margin:0}
+.studio-btns{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+/* materials */
+.mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:26px}
+.explode{position:relative;height:clamp(300px,42vw,420px);perspective:1100px;background:radial-gradient(60% 60% at 50% 55%,#fff8,transparent 70%)}
+.explode .stack{position:absolute;inset:0;margin:auto;width:min(78%,330px);height:200px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-24deg)}
+.sheet{position:absolute;inset:0;border-radius:14px;transform:translateZ(calc(var(--i)*var(--gap,8px)));transition:transform 1.2s cubic-bezier(.2,.8,.2,1),box-shadow .4s,opacity .4s,filter .4s;box-shadow:0 14px 26px -12px rgba(40,25,15,.55);background:var(--bg);border:2px solid rgba(255,255,255,.65)}
+.explode.in .stack{--gap:64px}
+.sheet::after{content:"";position:absolute;inset:0;border-radius:12px;background:var(--pat,none);opacity:.9}
+.s1{--i:3;--bg:#d9c7a3;--pat:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.35) 22px 24px)}
+.s2{--i:2;--bg:#8db3c4;--pat:radial-gradient(circle at 20% 30%,#fff9 0 6px,transparent 7px),radial-gradient(circle at 60% 60%,#fff9 0 8px,transparent 9px),radial-gradient(circle at 80% 25%,#fff9 0 5px,transparent 6px),radial-gradient(circle at 35% 75%,#fff9 0 5px,transparent 6px)}
+.s3{--i:1;--bg:#f4efe4;--pat:repeating-radial-gradient(circle at 50% 120%,rgba(180,160,120,.35) 0 6px,transparent 7px 14px)}
+.s4{--i:0;--bg:#e7c79c;--pat:repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 3px,transparent 3px 8px)}
+.stack.hl .sheet{opacity:.35;filter:grayscale(.5)}
+.stack.hl .sheet.on{opacity:1;filter:none;transform:translateZ(calc(var(--i)*var(--gap) + 26px));box-shadow:0 0 0 4px var(--orange-deep),0 24px 40px -14px rgba(40,25,15,.6)}
+.lays{display:grid;gap:10px}
+.lays button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:start;background:var(--color-surface);border:2px solid transparent;border-radius:18px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;transition:border-color .25s,transform .25s}
+.lays button:hover,.lays button.on{border-color:var(--orange-deep);transform:translateX(-4px)}
+.lays .n{width:44px;height:44px;border-radius:50%;background:var(--orange-deep);color:var(--color-bg);display:grid;place-items:center;font-size:22px;font-family:var(--he-head)}
+.lays b{display:block;font-size:19px;color:var(--brown)}.lays span.d{display:block;font-size:15.5px;line-height:1.45}
+@media(max-width:860px){.mat{grid-template-columns:minmax(0,1fr)}}
+.wood{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.wd{border-radius:24px;overflow:hidden;background:var(--color-surface);box-shadow:0 18px 32px -24px rgba(60,40,30,.5);transition:transform .3s}
+.wd:hover{transform:translateY(-6px)}
+.wd .art{height:120px}
+.a1{background:repeating-linear-gradient(100deg,#b9854e 0 14px,#a8733f 14px 16px,#c3925c 16px 30px)}
+.a2{background:linear-gradient(135deg,transparent 46%,#a77a45 46% 54%,transparent 54%) 0 0/34px 34px,linear-gradient(45deg,transparent 46%,#a77a45 46% 54%,transparent 54%) 0 0/34px 34px,#ead7b0}
+.a3{background:radial-gradient(circle at 50% 120%,#cfe7f3 0 40%,transparent 41%),repeating-conic-gradient(from 0deg at 50% 120%,#b9854e 0 3deg,#e6cfa6 3deg 12deg)}
+.wd div.t{padding:16px 18px 20px}
+.wd h3{margin:0 0 6px;font-size:21px;text-align:start!important}.wd p{margin:0;font-size:16px;line-height:1.55}
+@media(max-width:860px){.wood{grid-template-columns:minmax(0,1fr)}}
+/* commitment */
+.pledge{margin:0 auto;max-width:900px;background:linear-gradient(135deg,var(--orange-deep),#8a4415);color:#fff;border-radius:30px;padding:clamp(26px,4vw,48px);text-align:center;box-shadow:0 26px 44px -26px rgba(90,40,10,.7)}
+.pledge h2{color:#fff!important;font-size:clamp(26px,3.6vw,40px);margin:0 0 18px}
+.pledge ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pledge li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 20px;font-weight:700;font-size:18px}
+@media(prefers-reduced-motion:reduce){.cloud,.sunc,.shim,.twk{animation:none}.sheet{transition:none}.pulse{animation:none}}
+</style>
+</head>
+<body>
+<header class="logo-only"><img src="../../assets/16677773.png" alt="Alternative Dream"></header>
+<div class="wrap">
+<header class="q-hero">
+<div>
+<span class="kicker">הצעת מחיר</span>
+<h1>יורט בקוטר <bdi dir="ltr">7</bdi> מ׳</h1>
+<p class="lead">יורט ל־4 עונות עם 4 שכבות כיסוי, בידוד איכותי משופר וכיפת צפייה בכוכבים. אפשר לבחור את הצבעים כאן בדף ולראות איך זה ייראה.</p>
+<ul class="chips"><li>קוטר 7 מ׳</li><li>38.5 מ״ר</li><li>4 עונות</li><li>4 שכבות</li></ul>
+<div class="q-meta">
+<div><b>תאריך</b><span id="qdate"></span></div>
+<div><b>תוקף ההצעה</b>30 יום</div>
+</div>
+</div>
+<div class="preview"><img src="../../assets/yurt-b.jpg" alt="יורט עם דלת עץ כפולה על דשא" width="1200" height="1600" style="object-position:50% 38%"></div>
+</header>
+
+<section class="sec" id="colors" style="padding-top:0">
+<span class="kicker">צבעים</span>
+<h2 class="sec-title">בחרו צבעים וראו את היורט</h2>
+<div class="studio" id="studio">
+<div class="ystage"><svg viewBox="0 0 640 440" role="img" aria-label="הדמיה של יורט שאפשר לצבוע">
+<defs>
+<linearGradient id="rsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+<linearGradient id="wsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".35" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".36"/></linearGradient>
+<radialGradient id="sunr"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+<clipPath id="roofClip"><path d="M96 258 L320 112 L544 258 Q320 292 96 258 Z"/></clipPath>
+<linearGradient id="shg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<circle class="sunc" cx="520" cy="70" r="92" fill="url(#sunr)"/><circle cx="520" cy="70" r="26" fill="#fff3b8"/>
+<g fill="#fff" opacity=".85"><g class="cloud"><ellipse cx="70" cy="60" rx="46" ry="14"/><ellipse cx="102" cy="52" rx="30" ry="14"/></g><g class="cloud c2"><ellipse cx="60" cy="108" rx="38" ry="11"/><ellipse cx="88" cy="101" rx="24" ry="11"/></g></g>
+<path d="M0 300 Q120 240 250 285 T520 270 T640 290 V440 H0Z" fill="#aac79b"/>
+<path d="M0 340 Q160 310 320 345 T640 330 V440 H0Z" fill="#70a05a"/>
+<ellipse cx="320" cy="352" rx="262" ry="24" fill="#000" opacity=".16"/>
+<path d="M104 322 L536 322 L556 342 Q320 382 84 342 Z" fill="#a9784b"/><path d="M104 322 L536 322" stroke="#8d6038" stroke-width="2"/>
+<g stroke="#8d6038" stroke-width="1.2" opacity=".55"><path d="M120 332 Q320 362 520 332"/><path d="M100 340 Q320 376 540 340"/></g>
+<path class="fab" id="wallF" d="M118 255 L118 322 Q320 352 522 322 L522 255 Q320 280 118 255Z"/>
+<path d="M118 255 L118 322 Q320 352 522 322 L522 255 Q320 280 118 255Z" fill="url(#wsh)"/>
+<g stroke="#000" stroke-opacity=".09" stroke-width="2"><path d="M160 263 L160 330"/><path d="M215 268 L215 339"/><path d="M270 271 L270 344"/><path d="M370 271 L370 344"/><path d="M425 268 L425 339"/><path d="M480 263 L480 330"/></g>
+<rect x="168" y="276" width="46" height="36" rx="3" fill="#b57a3e"/><rect x="173" y="281" width="36" height="26" fill="#cfe8f2"/><path d="M191 281 V307 M173 294 H209" stroke="#b57a3e" stroke-width="3"/>
+<rect x="426" y="276" width="46" height="36" rx="3" fill="#b57a3e"/><rect x="431" y="281" width="36" height="26" fill="#cfe8f2"/><path d="M449 281 V307 M431 294 H467" stroke="#b57a3e" stroke-width="3"/>
+<rect x="284" y="278" width="72" height="62" rx="3" fill="#a56a32"/><rect x="290" y="284" width="30" height="50" fill="#d7ecf5"/><rect x="324" y="284" width="26" height="50" fill="#d7ecf5"/><path d="M305 284 V334 M337 284 V334 M290 306 H350" stroke="#a56a32" stroke-width="3"/><circle cx="321" cy="312" r="2.6" fill="#f1d18a"/>
+<path d="M278 276 H362 L355 268 H285 Z" fill="#6f4420"/><rect x="278" y="340" width="84" height="8" rx="2" fill="#8a5a2e"/>
+<path class="fab" id="roofF" d="M96 258 L320 112 L544 258 Q320 292 96 258 Z"/>
+<path d="M96 258 L320 112 L544 258 Q320 292 96 258 Z" fill="url(#rsh)"/>
+<g clip-path="url(#roofClip)"><rect class="shim" x="200" y="100" width="90" height="200" fill="url(#shg)" transform="skewX(-18)"/>
+<g stroke="#000" stroke-opacity=".11" stroke-width="1.6"><path d="M320 112 L140 270"/><path d="M320 112 L205 276"/><path d="M320 112 L270 282"/><path d="M320 112 L370 282"/><path d="M320 112 L435 276"/><path d="M320 112 L500 270"/></g></g>
+<path d="M96 258 Q320 292 544 258" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/>
+<ellipse cx="320" cy="113" rx="25" ry="9" fill="#d9f0fa" stroke="#8fb7c9" stroke-width="2"/><ellipse class="twk" cx="313" cy="111" rx="8" ry="2.6" fill="#fff"/>
+</svg></div>
+<div class="panel">
+<h3>הצבעים שלכם</h3>
+<div class="pick"><b>גג</b><div class="sw" data-t="roof"><button type="button" data-g="roof" data-n="קרם" data-c="#e6dcc3" style="--c:#e6dcc3" aria-label="קרם" aria-pressed="true"></button><button type="button" data-g="roof" data-n="חול" data-c="#cdb892" style="--c:#cdb892" aria-label="חול" aria-pressed="false"></button><button type="button" data-g="roof" data-n="ירוק יער" data-c="#2f5d46" style="--c:#2f5d46" aria-label="ירוק יער" aria-pressed="false"></button><button type="button" data-g="roof" data-n="זית" data-c="#6b7a45" style="--c:#6b7a45" aria-label="זית" aria-pressed="false"></button><button type="button" data-g="roof" data-n="תכלת אפרפר" data-c="#8fb0b8" style="--c:#8fb0b8" aria-label="תכלת אפרפר" aria-pressed="false"></button><button type="button" data-g="roof" data-n="כחול נייבי" data-c="#26394f" style="--c:#26394f" aria-label="כחול נייבי" aria-pressed="false"></button><button type="button" data-g="roof" data-n="אפור פחם" data-c="#4a4d50" style="--c:#4a4d50" aria-label="אפור פחם" aria-pressed="false"></button><button type="button" data-g="roof" data-n="חום שוקולד" data-c="#5b3f2e" style="--c:#5b3f2e" aria-label="חום שוקולד" aria-pressed="false"></button><button type="button" data-g="roof" data-n="טרקוטה" data-c="#b5603b" style="--c:#b5603b" aria-label="טרקוטה" aria-pressed="false"></button><button type="button" data-g="roof" data-n="בורדו" data-c="#6e2b35" style="--c:#6e2b35" aria-label="בורדו" aria-pressed="false"></button><button type="button" data-g="roof" data-n="לבן" data-c="#f5f2ea" style="--c:#f5f2ea" aria-label="לבן" aria-pressed="false"></button></div></div>
+<div class="pick"><b>קירות</b><div class="sw" data-t="wall"><button type="button" data-g="wall" data-n="קרם" data-c="#e6dcc3" style="--c:#e6dcc3" aria-label="קרם" aria-pressed="true"></button><button type="button" data-g="wall" data-n="חול" data-c="#cdb892" style="--c:#cdb892" aria-label="חול" aria-pressed="false"></button><button type="button" data-g="wall" data-n="ירוק יער" data-c="#2f5d46" style="--c:#2f5d46" aria-label="ירוק יער" aria-pressed="false"></button><button type="button" data-g="wall" data-n="זית" data-c="#6b7a45" style="--c:#6b7a45" aria-label="זית" aria-pressed="false"></button><button type="button" data-g="wall" data-n="תכלת אפרפר" data-c="#8fb0b8" style="--c:#8fb0b8" aria-label="תכלת אפרפר" aria-pressed="false"></button><button type="button" data-g="wall" data-n="כחול נייבי" data-c="#26394f" style="--c:#26394f" aria-label="כחול נייבי" aria-pressed="false"></button><button type="button" data-g="wall" data-n="אפור פחם" data-c="#4a4d50" style="--c:#4a4d50" aria-label="אפור פחם" aria-pressed="false"></button><button type="button" data-g="wall" data-n="חום שוקולד" data-c="#5b3f2e" style="--c:#5b3f2e" aria-label="חום שוקולד" aria-pressed="false"></button><button type="button" data-g="wall" data-n="טרקוטה" data-c="#b5603b" style="--c:#b5603b" aria-label="טרקוטה" aria-pressed="false"></button><button type="button" data-g="wall" data-n="בורדו" data-c="#6e2b35" style="--c:#6e2b35" aria-label="בורדו" aria-pressed="false"></button><button type="button" data-g="wall" data-n="לבן" data-c="#f5f2ea" style="--c:#f5f2ea" aria-label="לבן" aria-pressed="false"></button></div></div>
+<div class="pick"><b>בד פנימי</b><div class="sw" data-t="int"><button type="button" data-g="int" data-n="שמנת" data-c="#efe3c8" style="--c:#efe3c8" aria-label="שמנת" aria-pressed="true"></button><button type="button" data-g="int" data-n="חול בהיר" data-c="#dcc9a3" style="--c:#dcc9a3" aria-label="חול בהיר" aria-pressed="false"></button><button type="button" data-g="int" data-n="לבן" data-c="#f5f2ea" style="--c:#f5f2ea" aria-label="לבן" aria-pressed="false"></button><button type="button" data-g="int" data-n="אפרסק" data-c="#eac3a0" style="--c:#eac3a0" aria-label="אפרסק" aria-pressed="false"></button><button type="button" data-g="int" data-n="ירוק מרווה" data-c="#a9b79a" style="--c:#a9b79a" aria-label="ירוק מרווה" aria-pressed="false"></button><button type="button" data-g="int" data-n="אפור בהיר" data-c="#cfd0cc" style="--c:#cfd0cc" aria-label="אפור בהיר" aria-pressed="false"></button></div>
+<div class="inside"><svg viewBox="0 0 96 96" aria-hidden="true"><circle class="fab" id="intF" cx="48" cy="48" r="48" style="fill:var(--int,#efe3c8)"/><g stroke="#b9854e" stroke-width="2" opacity=".85"><line x1="48" y1="48" x2="94.0" y2="48.0"/><line x1="48" y1="48" x2="92.4" y2="59.9"/><line x1="48" y1="48" x2="87.8" y2="71.0"/><line x1="48" y1="48" x2="80.5" y2="80.5"/><line x1="48" y1="48" x2="71.0" y2="87.8"/><line x1="48" y1="48" x2="59.9" y2="92.4"/><line x1="48" y1="48" x2="48.0" y2="94.0"/><line x1="48" y1="48" x2="36.1" y2="92.4"/><line x1="48" y1="48" x2="25.0" y2="87.8"/><line x1="48" y1="48" x2="15.5" y2="80.5"/><line x1="48" y1="48" x2="8.2" y2="71.0"/><line x1="48" y1="48" x2="3.6" y2="59.9"/><line x1="48" y1="48" x2="2.0" y2="48.0"/><line x1="48" y1="48" x2="3.6" y2="36.1"/><line x1="48" y1="48" x2="8.2" y2="25.0"/><line x1="48" y1="48" x2="15.5" y2="15.5"/><line x1="48" y1="48" x2="25.0" y2="8.2"/><line x1="48" y1="48" x2="36.1" y2="3.6"/><line x1="48" y1="48" x2="48.0" y2="2.0"/><line x1="48" y1="48" x2="59.9" y2="3.6"/><line x1="48" y1="48" x2="71.0" y2="8.2"/><line x1="48" y1="48" x2="80.5" y2="15.5"/><line x1="48" y1="48" x2="87.8" y2="25.0"/><line x1="48" y1="48" x2="92.4" y2="36.1"/></g><circle cx="48" cy="48" r="13" fill="#d9f0fa" stroke="#8fb7c9" stroke-width="2"/><circle cx="48" cy="48" r="46" fill="none" stroke="#b9854e" stroke-width="4"/></svg><small>מבט מלמעלה אל תקרת היורט מבפנים</small></div></div>
+<p class="sel" id="sel" aria-live="polite">גג: <span>קרם</span> · קירות: <span>קרם</span> · פנים: <span>שמנת</span></p>
+<div class="studio-btns"><button type="button" class="btn btn-secondary" id="rnd">הפתיעו אותי</button><a class="btn btn-primary" id="waColors" href="#" target="_blank" rel="noopener">שלחו לנו את הבחירה</a></div>
+<p class="studio-note">הצבעים להמחשה בלבד. גווני הבד המדויקים יאושרו בשיחה עם נציג.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="mats" style="padding-top:0">
+<span class="kicker">החומרים</span>
+<h2 class="sec-title">מה בנוי ממה</h2>
+<div class="wood">
+<article class="wd"><div class="art a1"></div><div class="t"><h3>קורות גג מעץ מבני</h3><p>עץ מבני מחוזק, 2"×8", מלוטש 3 פעמים.</p></div></article>
+<article class="wd"><div class="art a2"></div><div class="t"><h3>קיר רשת מחוזק</h3><p>במבוק 3 שכבות מחוזק (1,271 ק״ג/מ״ר).</p></div></article>
+<article class="wd"><div class="art a3"></div><div class="t"><h3>כיפת צפייה בכוכבים</h3><p>כיפה גדולה בראש הגג, שמכניסה אור ביום ומאפשרת לראות כוכבים בלילה.</p></div></article>
+</div>
+<div class="mat">
+<div class="explode" id="explode" aria-hidden="true"><div class="stack" id="stack"><div class="sheet s1" data-i="0"></div><div class="sheet s2" data-i="1"></div><div class="sheet s3" data-i="2"></div><div class="sheet s4" data-i="3"></div></div></div>
+<div class="lays" id="lays">
+<button type="button" data-i="0"><span class="n">1</span><span><b>שכבה חיצונית</b><span class="d">בנויה לעמוד בשמש החזקה, בגשם ובסערות.</span></span></button>
+<button type="button" data-i="1"><span class="n">2</span><span><b>שכבה אטומה למים</b><span class="d">בד אטום ועמיד, שמגן מפני מים.</span></span></button>
+<button type="button" data-i="2"><span class="n">3</span><span><b>בידוד צמר</b><span class="d">בידוד טבעי מצמר, לטמפרטורה נוחה לאורך כל השנה.</span></span></button>
+<button type="button" data-i="3"><span class="n">4</span><span><b>שכבה פנימית</b><span class="d">רכה ונעימה, ונותנת נוחות מרגע הכניסה.</span></span></button>
+</div>
+</div>
+</section>
+
+<section class="sec" id="gal" style="padding-top:0">
+<span class="kicker">כך זה נראה</span>
+<h2 class="sec-title">יורטים בשטח</h2>
+<div class="dg tenp">
+<figure class="g1"><img src="../../assets/yurt-aerial.jpg" alt="יורטים ירוקים על שפת אגם" loading="lazy"></figure>
+<figure><img src="../../assets/yurt-a.jpg" alt="יורט ירוק עם מדרגות עץ" loading="lazy"></figure>
+<figure><img src="../../assets/yurt-frame.jpg" alt="שלד יורט מעץ" loading="lazy"></figure>
+</div>
+<p class="muted" style="font-size:14px;margin:10px 0 0;text-align:center">תמונות להמחשה</p>
+</section>
+
+<section class="sec" id="spec" style="padding-top:0">
+<span class="kicker">המפרט</span>
+<h2 class="sec-title">מה בדיוק מקבלים</h2>
+<div class="tw"><table class="spec-t">
+<tr><th>מוצר</th><td>יורט בקוטר 7 מ׳, 4 עונות</td></tr>
+<tr><th>מידות</th><td>קוטר 7 מ׳ · שטח בסיס 38.5 מ״ר</td></tr>
+<tr><th>קורות גג</th><td>עץ מבני מחוזק 2"×8", מלוטש 3 פעמים</td></tr>
+<tr><th>קיר רשת</th><td>במבוק 3 שכבות מחוזק (1,271 ק״ג/מ״ר)</td></tr>
+<tr><th>עמודי תמיכה</th><td>עמודי תמיכה מרכזיים, לפי הצורך</td></tr>
+<tr><th>כיסוי ובידוד</th><td>יורטה 4 שכבות, 4 עונות, עם בידוד איכותי משופר</td></tr>
+<tr><th>עמידות</th><td>טווח טמפרטורות מ־<bdi dir="ltr">-50°C</bdi> עד <bdi dir="ltr">70°C</bdi>, וערכת שלג ורוח מחוזקת</td></tr>
+<tr><th>כיפה</th><td>כיפת צפייה בכוכבים גדולה</td></tr>
+<tr><th>ניקוז</th><td>מסיט מי גשם ומרזב טפטוף</td></tr>
+<tr><th>רצפה</th><td>רצפה עמידה למים</td></tr>
+<tr><th>דלתות וחלונות</th><td>דלתות וחלונות מעץ וזכוכית, בכמות ובמידות לפי התיאום</td></tr>
+<tr><th>צבעים</th><td>בחירת צבע לגג, לקירות ולבד הפנימי</td></tr>
+<tr><th>אספקה והקמה</th><td>מועדי האספקה וההקמה, ומחירם אם נדרשים, ייקבעו בשיחה עם נציג</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="pledge" style="padding-top:0">
+<div class="pledge">
+<h2>ההתחייבות שלנו</h2>
+<p style="font-size:clamp(20px,2.6vw,28px);margin:0 0 20px;font-weight:600">אנחנו מתחייבים לאיכות, לשירות ולמחיר הכי טוב בארץ.</p>
+<ul><li>איכות</li><li>שירות</li><li>המחיר הטוב ביותר</li></ul>
+</div>
+</section>
+
+<section class="sec" id="price" style="padding-top:0">
+<span class="kicker">ההצעה</span>
+<h2 class="sec-title">הצעת המחיר</h2>
+<div class="price-card">
+<div>
+<ul>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>יורט בקוטר 7 מ׳, 38.5 מ״ר, לארבע עונות</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>4 שכבות כיסוי ובידוד איכותי משופר</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>קורות עץ מבני וקיר רשת במבוק מחוזק</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>כיפת צפייה בכוכבים גדולה</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>רצפה עמידה למים, מסיט מי גשם ומרזב טפטוף</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>ערכת שלג ורוח מחוזקת</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>בחירת צבעים</li>
+</ul>
+</div>
+<div>
+<div class="muted">סה״כ לתשלום</div>
+<div class="muted" style="font-size:18px">מחיר מקורי <s>65,000 ₪</s></div>
+<div class="amount" id="amount">55,000 ₪ <small>לא כולל מע״מ</small></div>
+<span class="save">חיסכון של 10,000 ₪</span>
+<div class="muted" style="margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.2)">הזמנה של 3 יורטים: <b style="font-size:22px;color:var(--orange-deep)">165,000 ₪</b> לא כולל מע״מ <span style="font-size:14px">(במקום <s>195,000 ₪</s>)</span></div>
+<p class="price-note muted">המחיר אינו כולל מע״מ. מועדי אספקה והקמה, ומחירם אם נדרשים, ייקבעו בשיחה עם נציג. זמן ייצור ייקבע בשיחה עם נציג. ההצעה בתוקף ל־30 יום.</p>
+<div class="pc-actions">
+<a id="wa" class="btn btn-primary" href="#">אישור ההצעה בוואטסאפ</a>
+<button class="btn btn-secondary" type="button" onclick="print()">הדפסה / PDF</button>
+</div>
+</div>
+</div>
+</section>
+
+<footer id="contact">
+<div>
+<p class="brand">Alternative Dream</p>
+<p><strong>צרו איתנו קשר עכשיו:</strong><br><a class="ltr" href="tel:0532277714">0532277714</a> · <a class="ltr" href="mailto:altnativedream@gmail.com">altnativedream@gmail.com</a></p>
+<p class="muted">שעות פעילות: ראשון–חמישי 9:00–18:00 | שישי 9:00–13:00</p>
+<p class="muted biz">Alternative Dream · אוריאל חלה חי · עוסק/ח.פ. 301294922 · ברנר 10, רמלה</p>
+</div>
+<img src="../../assets/3a1d3897.png" alt="">
+</footer>
+</div>
+<script>
+(function(){
+var WA='https://wa.me/972515490099?text=';
+var d=new Date();document.getElementById('qdate').textContent=d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();
+var st=document.getElementById('studio'),sel=document.getElementById('sel'),pick={roof:'קרם',wall:'קרם',int:'שמנת'};
+function line(){return 'גג: '+pick.roof+' · קירות: '+pick.wall+' · פנים: '+pick.int}
+function show(){sel.innerHTML='גג: <span>'+pick.roof+'</span> · קירות: <span>'+pick.wall+'</span> · פנים: <span>'+pick.int+'</span>';
+ document.getElementById('waColors').href=WA+encodeURIComponent('שלום, אני מעוניינ/ת ביורט בקוטר 7 מ׳. הצבעים שבחרתי: '+line())}
+function pulse(id){var e=document.getElementById(id);if(!e)return;e.classList.remove('pulse');void e.getBBox();e.classList.add('pulse')}
+function set(g,btn){var n=btn.dataset.n,c=btn.dataset.c;
+ [].forEach.call(btn.parentNode.children,function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')});
+ st.style.setProperty(g==='roof'?'--roof':g==='wall'?'--wall':'--int',c);pick[g]=n;show();
+ pulse(g==='roof'?'roofF':g==='wall'?'wallF':'intF')}
+st.addEventListener('click',function(e){var b=e.target.closest('.sw button');if(b)set(b.dataset.g,b)});
+document.getElementById('rnd').addEventListener('click',function(){
+ ['roof','wall','int'].forEach(function(g,i){var bs=st.querySelectorAll('.sw button[data-g="'+g+'"]');var b=bs[Math.floor(Math.random()*bs.length)];setTimeout(function(){set(g,b)},i*220)})});
+show();
+document.getElementById('wa').href=WA+encodeURIComponent('שלום, אני רוצה לאשר הצעת מחיר ליורט בקוטר 7 מ׳ – 55,000 ₪ לא כולל מע״מ');
+/* layers: explode on view, highlight on click */
+var ex=document.getElementById('explode'),stack=document.getElementById('stack'),lays=document.getElementById('lays');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){ex.classList.add('in');io.disconnect()}})},{threshold:.3});io.observe(ex)}else ex.classList.add('in');
+function hl(i){var sheets=stack.querySelectorAll('.sheet');stack.classList.add('hl');
+ [].forEach.call(sheets,function(s){s.classList.toggle('on',s.dataset.i==i)});
+ [].forEach.call(lays.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.i==i)})}
+lays.addEventListener('click',function(e){var b=e.target.closest('button');if(b)hl(b.dataset.i)});
+lays.addEventListener('mouseover',function(e){var b=e.target.closest('button');if(b)hl(b.dataset.i)});
+lays.addEventListener('mouseleave',function(){stack.classList.remove('hl');[].forEach.call(lays.querySelectorAll('button'),function(b){b.classList.remove('on')})});
+})();
+</script>
+</body></html>
