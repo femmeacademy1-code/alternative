@@ -419,6 +419,15 @@ document.querySelectorAll('.cover-vids video').forEach(function(v){
  if(calm){v.removeAttribute('autoplay');v.pause();return}
  var p=v.play();if(p&&p.catch)p.catch(function(){})})});
 </script>
+<style>
+.tst{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3.5vw,48px);align-items:center;max-width:1000px;margin:26px auto 0;background:var(--color-surface);border-radius:30px;overflow:hidden;box-shadow:0 22px 40px -28px rgba(60,40,30,.5)}
+.tst figure{margin:0;height:420px}.tst figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.tst blockquote{margin:0;padding:clamp(22px,3.4vw,44px) clamp(22px,3.4vw,44px) clamp(22px,3.4vw,44px) 0}
+.tst .q{font-size:60px;line-height:.5;color:var(--orange-deep);font-family:Georgia,serif}
+.tst p{margin:8px 0 18px;font-size:clamp(20px,2.3vw,26px);line-height:1.55;color:var(--brown)}
+.tst cite{font-style:normal;font-weight:800;font-size:19px;color:var(--orange-deep)}
+@media(max-width:760px){.tst{grid-template-columns:minmax(0,1fr)}.tst figure{min-height:240px;height:260px}.tst blockquote{padding:22px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#catalogs">דילוג לתוכן</a>
@@ -501,6 +510,17 @@ document.querySelectorAll('.cover-vids video').forEach(function(v){
 <figure><video src="assets/video/lotus-3.mp4" poster="assets/video/lotus-3.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: אוהל לוטוס בלילה"></video></figure>
 <figure><video src="assets/video/lotus-2.mp4" poster="assets/video/lotus-2.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: פנים אוהל לוטוס"></video></figure>
 <figure><video src="assets/video/lotus-4.mp4" poster="assets/video/lotus-4.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: פנים אוהל מבודד ומרוהט"></video></figure>
+</div>
+</section>
+
+<section class="sec" id="testimonials" style="padding-bottom:0">
+<span class="kicker">המלצות</span>
+<h2 class="sec-title">אנשים שהגשימו את החלום</h2>
+<div class="tst">
+<figure><img src="assets/lotus-inside.jpg" alt="אוהל לוטוס מעוצב כחדר טיפולים, עם מיטת עיסוי וצמחים" loading="lazy"></figure>
+<blockquote><span class="q" aria-hidden="true">״</span>
+<p>טוב אז אני כבר שנה וזהו עם האוהל! הוא פתרון פשוט מדהים לקונספט הזה, אנשים כל פעם מחדש נדהמים מהרעיון הגאוני הזה!</p>
+<cite>קולין</cite></blockquote>
 </div>
 </section>
 
