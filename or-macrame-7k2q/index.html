@@ -12,7 +12,7 @@
 <style>
 :root{
   --linen:#f3eee5; --linen-2:#e9e1d4; --ink:#33261f; --muted:#6d5f54;
-  --wood:#5e2c1f; --sand:#b8946a; --sage:#748466; --sage-d:#46553f; --sage-l:#c8d1bb; --earth:#6e4b37; --earth-l:#e5d3c0; --stone:#8b7e73; --cream:#d9cbb2;
+  --wood:#5e2c1f; --sand:#b8946a; --sage:#748466; --sage-d:#46553f; --sage-l:#c8d1bb; --earth:#8c6a50; --earth-l:#f6eadc; --stone:#8b7e73; --cream:#d9cbb2;
   --thread:var(--sand);
   --serif:"Frank Ruhl Libre",serif; --text:"Frank Ruhl Libre",serif;
 }
@@ -180,6 +180,14 @@ section>.wrap{position:relative;z-index:1}
 @media(max-width:900px){.circles{grid-template-columns:1fr;max-width:440px;margin-inline:auto}}
 @media(max-width:640px){nav a[href="#process"],nav a[href="#about"]{display:none}.tie{height:110px}.tie svg{width:72px;height:72px}}
 @media(prefers-reduced-motion:reduce){.tie svg{transition:none;opacity:1;rotate:0deg}}
+
+/* larger sub-headings */
+.kicker{font-size:clamp(24px,2.8vw,34px);letter-spacing:.05em;line-height:1.4;margin-bottom:18px}
+.hero .sub{font-size:clamp(23px,2.2vw,28px);max-width:540px}
+.lead{font-size:clamp(23px,2.3vw,28px)}
+.pick{font-size:38px}
+.hint{font-size:21px}
+.logo small{font-size:17px}
 </style>
 </head>
 <body>
