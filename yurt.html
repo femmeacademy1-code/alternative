@@ -300,6 +300,84 @@ footer img{margin-inline:auto}
 </style>
 <style>.sec-title .ltr{white-space:nowrap}.why-lead{max-width:760px;margin:0 auto 28px;text-align:center;font-size:clamp(18px,1.9vw,21px);line-height:1.7;color:var(--brown)}</style>
 <style>.hero-sub{max-width:560px;margin:14px auto 0;font-size:clamp(17px,1.8vw,20px);line-height:1.7;color:var(--brown);text-align:center}</style>
+<style>@media(max-width:820px){#yurt .m-body{order:1}#yurt .m-media{order:2}}</style>
+<style>
+/* ---- 7m yurt quote: color studio, materials, commitment ---- */
+.studio{--roof:#e8e0cd;--wall:#e8e0cd;--int:#cdbfa6;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:26px}
+.ystage{position:relative;border-radius:28px;overflow:hidden;background:#e9e2d3;box-shadow:0 26px 44px -28px rgba(60,40,30,.5)}
+.ystage svg{display:block;width:100%;height:auto}
+.ystage .fab{transition:fill .75s cubic-bezier(.4,0,.2,1)}
+#roofF{fill:var(--roof)}#wallF{fill:var(--wall)}
+.pulse{animation:pls .9s ease}
+@keyframes pls{0%{filter:brightness(1)}35%{filter:brightness(1.35) saturate(1.3)}100%{filter:brightness(1)}}
+.cloud{animation:drift 60s linear infinite}.cloud.c2{animation-duration:90s;animation-delay:-30s}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(720px)}}
+.sunc{animation:glow 5s ease-in-out infinite;transform-origin:520px 70px}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.85;transform:scale(1.12)}}
+.shim{animation:shim 5.5s ease-in-out infinite}
+@keyframes shim{0%{transform:translateX(-340px)}55%,100%{transform:translateX(340px)}}
+.twk{animation:twk 3s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.5}50%{opacity:1}}
+.panel{background:var(--color-surface);border-radius:26px;padding:clamp(18px,2.4vw,28px);display:grid;gap:18px}
+.panel h3{margin:0;font-size:clamp(22px,2.4vw,28px);text-align:start!important}
+.pick{display:grid;gap:8px}
+.pick b{font-size:16px;color:var(--orange-deep)}
+.sw{display:flex;flex-wrap:wrap;gap:9px}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid transparent;background:var(--c) var(--t) center/cover;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:transform .2s,border-color .2s;padding:0}
+.sw button:hover{transform:scale(1.14)}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--orange-deep);transform:scale(1.1)}
+.sw button:focus-visible{outline:3px solid var(--orange-deep);outline-offset:3px}
+.sel{font-size:17px;line-height:1.6}
+.sel span{font-weight:700;color:var(--brown)}
+.inside{display:flex;gap:14px;align-items:center}
+.inside svg{width:96px;height:96px;flex:none;border-radius:50%;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.inside small{font-size:14px;color:var(--brown);line-height:1.5}
+.studio-note{font-size:14px;color:var(--brown);margin:0}
+.studio-btns{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+/* materials */
+.mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:26px}
+.explode{position:relative;height:clamp(300px,42vw,420px);perspective:1100px;background:radial-gradient(60% 60% at 50% 55%,#fff8,transparent 70%)}
+.explode .stack{position:absolute;inset:0;margin:auto;width:min(78%,330px);height:200px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-24deg)}
+.sheet{position:absolute;inset:0;border-radius:14px;transform:translateZ(calc(var(--i)*var(--gap,8px)));transition:transform 1.2s cubic-bezier(.2,.8,.2,1),box-shadow .4s,opacity .4s,filter .4s;box-shadow:0 14px 26px -12px rgba(40,25,15,.55);background:var(--bg);border:2px solid rgba(255,255,255,.65)}
+.explode.in .stack{--gap:64px}
+.sheet::after{content:"";position:absolute;inset:0;border-radius:12px;background:var(--pat,none);opacity:.9}
+.s1{--i:3;--bg:#d9c7a3;--pat:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.35) 22px 24px)}
+.s2{--i:2;--bg:#8db3c4;--pat:radial-gradient(circle at 20% 30%,#fff9 0 6px,transparent 7px),radial-gradient(circle at 60% 60%,#fff9 0 8px,transparent 9px),radial-gradient(circle at 80% 25%,#fff9 0 5px,transparent 6px),radial-gradient(circle at 35% 75%,#fff9 0 5px,transparent 6px)}
+.s3{--i:1;--bg:#f4efe4;--pat:repeating-radial-gradient(circle at 50% 120%,rgba(180,160,120,.35) 0 6px,transparent 7px 14px)}
+.s4{--i:0;--bg:#e7c79c;--pat:repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 3px,transparent 3px 8px)}
+.stack.hl .sheet{opacity:.35;filter:grayscale(.5)}
+.stack.hl .sheet.on{opacity:1;filter:none;transform:translateZ(calc(var(--i)*var(--gap) + 26px));box-shadow:0 0 0 4px var(--orange-deep),0 24px 40px -14px rgba(40,25,15,.6)}
+.lays{display:grid;gap:10px}
+.lays button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:start;background:var(--color-surface);border:2px solid transparent;border-radius:18px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;transition:border-color .25s,transform .25s}
+.lays button:hover,.lays button.on{border-color:var(--orange-deep);transform:translateX(-4px)}
+.lays .n{width:44px;height:44px;border-radius:50%;background:var(--orange-deep);color:var(--color-bg);display:grid;place-items:center;font-size:22px;font-family:var(--he-head)}
+.lays b{display:block;font-size:19px;color:var(--brown)}.lays span.d{display:block;font-size:15.5px;line-height:1.45}
+@media(max-width:860px){.mat{grid-template-columns:minmax(0,1fr)}}
+.explode{overflow:hidden;isolation:isolate}
+@media(max-width:860px){.explode{height:400px;margin-top:10px}.explode .stack{width:min(70%,260px);height:150px;top:20px}.explode.in .stack{--gap:44px}.mat{gap:8px}}
+.wood{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.wd{border-radius:24px;overflow:hidden;background:var(--color-surface);box-shadow:0 18px 32px -24px rgba(60,40,30,.5);transition:transform .3s}
+.wd:hover{transform:translateY(-6px)}
+.wd .art{height:120px}
+.a1{background:repeating-linear-gradient(100deg,#b9854e 0 14px,#a8733f 14px 16px,#c3925c 16px 30px)}
+.a2{background:linear-gradient(135deg,transparent 46%,#a77a45 46% 54%,transparent 54%) 0 0/34px 34px,linear-gradient(45deg,transparent 46%,#a77a45 46% 54%,transparent 54%) 0 0/34px 34px,#ead7b0}
+.a3{background:radial-gradient(circle at 50% 120%,#cfe7f3 0 40%,transparent 41%),repeating-conic-gradient(from 0deg at 50% 120%,#b9854e 0 3deg,#e6cfa6 3deg 12deg)}
+.wd div.t{padding:16px 18px 20px}
+.wd h3{margin:0 0 6px;font-size:21px;text-align:start!important}.wd p{margin:0;font-size:16px;line-height:1.55}
+@media(max-width:860px){.wood{grid-template-columns:minmax(0,1fr)}}
+/* commitment */
+.pledge{margin:0 auto;max-width:900px;background:linear-gradient(135deg,var(--orange-deep),#8a4415);color:#fff;border-radius:30px;padding:clamp(26px,4vw,48px);text-align:center;box-shadow:0 26px 44px -26px rgba(90,40,10,.7)}
+.pledge h2{color:#fff!important;font-size:clamp(26px,3.6vw,40px);margin:0 0 18px}
+.pledge ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pledge li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 20px;font-weight:700;font-size:18px}
+@media(prefers-reduced-motion:reduce){.cloud,.sunc,.shim,.twk{animation:none}.sheet{transition:none}.pulse{animation:none}}
+</style>
+<style>
+.kicker{font-size:clamp(20px,2.4vw,26px)!important;font-weight:700!important;margin-bottom:8px!important}
+.pick b{font-size:19px}.lays b{font-size:21px}.wd h3{font-size:23px}
+.lyimg+.muted,.sec-title+.muted{font-size:18px}
+</style>
 </head>
 <body data-layout="picker">
 <a class="skip-link" href="#yurt">דילוג לתוכן</a>
@@ -320,6 +398,60 @@ footer img{margin-inline:auto}
 </section>
 
 <section class="model" id="yurt" data-model="yurt"></section>
+
+<section class="sec" id="colors" style="padding-top:0">
+<span class="kicker">צבעים</span>
+<h2 class="sec-title">בחרו צבעים וראו את היורט</h2>
+<div class="studio" id="studio">
+<div class="ystage"><svg viewBox="0 0 760 560" role="img" aria-label="הדמיה של יורט שאפשר לצבוע">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bfcd"/><stop offset=".7" stop-color="#ece5d6"/><stop offset="1" stop-color="#f3ead6"/></linearGradient>
+<radialGradient id="sunr" cx=".8" cy=".2" r=".6"><stop offset="0" stop-color="#fff4d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97a374"/><stop offset="1" stop-color="#66744a"/></linearGradient>
+<linearGradient id="rsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+<linearGradient id="wsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".3" stop-color="#fff" stop-opacity=".14"/><stop offset=".65" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".44"/></linearGradient>
+<linearGradient id="wfade" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<linearGradient id="shg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter><filter id="blur6"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="weave" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 -.18"/></filter>
+<clipPath id="roofClip"><path d="M355 45 L500 45 L818 296 L35 296Z"/></clipPath>
+<clipPath id="wallClip"><path d="M35 296 L818 296 L820 575 Q428 640 33 575Z"/></clipPath>
+<clipPath id="doorClip"><rect x="333" y="303" width="184" height="312"/></clipPath>
+</defs>
+<rect width="760" height="560" fill="url(#sky)"/><rect width="760" height="560" fill="url(#sunr)"/>
+<path d="M0 330 Q130 275 280 312 T560 300 T760 318 V420 H0Z" fill="#8c9c92" filter="url(#blur2)" opacity=".75"/>
+<path d="M0 372 Q180 326 360 360 T760 350 V440 H0Z" fill="#74866a" filter="url(#blur2)"/>
+<path d="M0 420 Q190 398 380 424 T760 414 V560 H0Z" fill="url(#gr)"/>
+<ellipse cx="380" cy="500" rx="300" ry="26" fill="#1d1a10" opacity=".3" filter="url(#blur6)"/>
+<g transform="translate(80 40) scale(.7)">
+<image href="assets/y7-wood.jpg" width="856" height="645" style="mix-blend-mode:multiply"/>
+<path class="fab" id="wallF" d="M35 296 L818 296 L820 575 Q428 640 33 575Z"/>
+<g clip-path="url(#wallClip)"><rect x="30" y="290" width="800" height="360" filter="url(#weave)" opacity=".55"/>
+<rect x="30" y="290" width="800" height="360" fill="url(#wsh)"/><rect x="30" y="290" width="800" height="360" fill="url(#wfade)"/>
+<g stroke="#000" stroke-opacity=".1" stroke-width="2.4"><path d="M130 296V600M230 296V610M330 296V620M525 296V620M625 296V610M725 296V600"/></g></g>
+<image href="assets/y7-wood.jpg" width="856" height="645" clip-path="url(#doorClip)"/>
+<path d="M30 296 L822 296" stroke="#000" stroke-opacity=".25" stroke-width="5"/>
+<path class="fab" id="roofF" d="M355 45 L500 45 L818 296 L35 296Z"/>
+<g clip-path="url(#roofClip)"><rect x="30" y="40" width="800" height="262" filter="url(#weave)" opacity=".5"/>
+<rect x="30" y="40" width="800" height="262" fill="url(#rsh)"/>
+<g stroke="#000" stroke-opacity=".16" stroke-width="2"><path d="M365 45 L60 296"/><path d="M374 45 L108 296"/><path d="M382 45 L156 296"/><path d="M390 45 L204 296"/><path d="M398 45 L252 296"/><path d="M406 45 L300 296"/><path d="M414 45 L348 296"/><path d="M423 45 L396 296"/><path d="M431 45 L444 296"/><path d="M439 45 L492 296"/><path d="M447 45 L540 296"/><path d="M455 45 L588 296"/><path d="M463 45 L636 296"/><path d="M472 45 L684 296"/><path d="M480 45 L732 296"/><path d="M488 45 L780 296"/></g>
+<rect class="shim" x="260" y="30" width="110" height="280" fill="url(#shg)" transform="skewX(-18)"/></g>
+<path d="M35 296 L818 296 L818 308 L35 308Z" fill="#000" opacity=".12" clip-path="url(#wallClip)"/>
+<ellipse cx="428" cy="46" rx="75" ry="12" fill="#1d2a31" opacity=".78"/><ellipse cx="428" cy="43" rx="74" ry="10" fill="#4c6671" opacity=".85"/><ellipse class="twk" cx="400" cy="40" rx="26" ry="3.4" fill="#fff" opacity=".5"/>
+</g>
+</svg></div>
+<div class="panel">
+<h3>הצבעים שלכם</h3>
+<div class="pick"><b>גג</b><div class="sw" data-t="roof"><button type="button" data-g="roof" data-n="לבן" title="לבן" data-c="#e2ddd9" style="--c:#e2ddd9;--t:url(assets/y7sw/o1.jpg)" aria-label="לבן" aria-pressed="false"></button><button type="button" data-g="roof" data-n="שנהב" title="שנהב" data-c="#d5caba" style="--c:#d5caba;--t:url(assets/y7sw/o2.jpg)" aria-label="שנהב" aria-pressed="true"></button><button type="button" data-g="roof" data-n="שמנת" title="שמנת" data-c="#c8b889" style="--c:#c8b889;--t:url(assets/y7sw/o3.jpg)" aria-label="שמנת" aria-pressed="false"></button><button type="button" data-g="roof" data-n="בז׳" title="בז׳" data-c="#ab8a60" style="--c:#ab8a60;--t:url(assets/y7sw/o4.jpg)" aria-label="בז׳" aria-pressed="false"></button><button type="button" data-g="roof" data-n="צהוב" title="צהוב" data-c="#c39903" style="--c:#c39903;--t:url(assets/y7sw/o5.jpg)" aria-label="צהוב" aria-pressed="false"></button><button type="button" data-g="roof" data-n="צהוב כהה" title="צהוב כהה" data-c="#d48408" style="--c:#d48408;--t:url(assets/y7sw/o6.jpg)" aria-label="צהוב כהה" aria-pressed="false"></button><button type="button" data-g="roof" data-n="כתום" title="כתום" data-c="#c14028" style="--c:#c14028;--t:url(assets/y7sw/o7.jpg)" aria-label="כתום" aria-pressed="false"></button><button type="button" data-g="roof" data-n="אדום כהה" title="אדום כהה" data-c="#8b2324" style="--c:#8b2324;--t:url(assets/y7sw/o8.jpg)" aria-label="אדום כהה" aria-pressed="false"></button><button type="button" data-g="roof" data-n="סגול" title="סגול" data-c="#7d2f55" style="--c:#7d2f55;--t:url(assets/y7sw/o9.jpg)" aria-label="סגול" aria-pressed="false"></button><button type="button" data-g="roof" data-n="חום כהה" title="חום כהה" data-c="#2e1b1c" style="--c:#2e1b1c;--t:url(assets/y7sw/o10.jpg)" aria-label="חום כהה" aria-pressed="false"></button><button type="button" data-g="roof" data-n="חום" title="חום" data-c="#352825" style="--c:#352825;--t:url(assets/y7sw/o11.jpg)" aria-label="חום" aria-pressed="false"></button><button type="button" data-g="roof" data-n="כחול" title="כחול" data-c="#3061a1" style="--c:#3061a1;--t:url(assets/y7sw/o12.jpg)" aria-label="כחול" aria-pressed="false"></button><button type="button" data-g="roof" data-n="כחול כהה" title="כחול כהה" data-c="#1d274b" style="--c:#1d274b;--t:url(assets/y7sw/o13.jpg)" aria-label="כחול כהה" aria-pressed="false"></button><button type="button" data-g="roof" data-n="פיסטוק" title="פיסטוק" data-c="#789a10" style="--c:#789a10;--t:url(assets/y7sw/o14.jpg)" aria-label="פיסטוק" aria-pressed="false"></button><button type="button" data-g="roof" data-n="ירוק תפוח" title="ירוק תפוח" data-c="#144b21" style="--c:#144b21;--t:url(assets/y7sw/o15.jpg)" aria-label="ירוק תפוח" aria-pressed="false"></button><button type="button" data-g="roof" data-n="ירוק כהה" title="ירוק כהה" data-c="#1b342e" style="--c:#1b342e;--t:url(assets/y7sw/o16.jpg)" aria-label="ירוק כהה" aria-pressed="false"></button><button type="button" data-g="roof" data-n="אפור בהיר" title="אפור בהיר" data-c="#7a7571" style="--c:#7a7571;--t:url(assets/y7sw/o17.jpg)" aria-label="אפור בהיר" aria-pressed="false"></button><button type="button" data-g="roof" data-n="אפור כהה" title="אפור כהה" data-c="#5c5a5e" style="--c:#5c5a5e;--t:url(assets/y7sw/o18.jpg)" aria-label="אפור כהה" aria-pressed="false"></button><button type="button" data-g="roof" data-n="כסוף" title="כסוף" data-c="#6e6462" style="--c:#6e6462;--t:url(assets/y7sw/o19.jpg)" aria-label="כסוף" aria-pressed="false"></button><button type="button" data-g="roof" data-n="שחור" title="שחור" data-c="#151314" style="--c:#151314;--t:url(assets/y7sw/o20.jpg)" aria-label="שחור" aria-pressed="false"></button></div></div>
+<div class="pick"><b>קירות</b><div class="sw" data-t="wall"><button type="button" data-g="wall" data-n="לבן" title="לבן" data-c="#e2ddd9" style="--c:#e2ddd9;--t:url(assets/y7sw/o1.jpg)" aria-label="לבן" aria-pressed="false"></button><button type="button" data-g="wall" data-n="שנהב" title="שנהב" data-c="#d5caba" style="--c:#d5caba;--t:url(assets/y7sw/o2.jpg)" aria-label="שנהב" aria-pressed="true"></button><button type="button" data-g="wall" data-n="שמנת" title="שמנת" data-c="#c8b889" style="--c:#c8b889;--t:url(assets/y7sw/o3.jpg)" aria-label="שמנת" aria-pressed="false"></button><button type="button" data-g="wall" data-n="בז׳" title="בז׳" data-c="#ab8a60" style="--c:#ab8a60;--t:url(assets/y7sw/o4.jpg)" aria-label="בז׳" aria-pressed="false"></button><button type="button" data-g="wall" data-n="צהוב" title="צהוב" data-c="#c39903" style="--c:#c39903;--t:url(assets/y7sw/o5.jpg)" aria-label="צהוב" aria-pressed="false"></button><button type="button" data-g="wall" data-n="צהוב כהה" title="צהוב כהה" data-c="#d48408" style="--c:#d48408;--t:url(assets/y7sw/o6.jpg)" aria-label="צהוב כהה" aria-pressed="false"></button><button type="button" data-g="wall" data-n="כתום" title="כתום" data-c="#c14028" style="--c:#c14028;--t:url(assets/y7sw/o7.jpg)" aria-label="כתום" aria-pressed="false"></button><button type="button" data-g="wall" data-n="אדום כהה" title="אדום כהה" data-c="#8b2324" style="--c:#8b2324;--t:url(assets/y7sw/o8.jpg)" aria-label="אדום כהה" aria-pressed="false"></button><button type="button" data-g="wall" data-n="סגול" title="סגול" data-c="#7d2f55" style="--c:#7d2f55;--t:url(assets/y7sw/o9.jpg)" aria-label="סגול" aria-pressed="false"></button><button type="button" data-g="wall" data-n="חום כהה" title="חום כהה" data-c="#2e1b1c" style="--c:#2e1b1c;--t:url(assets/y7sw/o10.jpg)" aria-label="חום כהה" aria-pressed="false"></button><button type="button" data-g="wall" data-n="חום" title="חום" data-c="#352825" style="--c:#352825;--t:url(assets/y7sw/o11.jpg)" aria-label="חום" aria-pressed="false"></button><button type="button" data-g="wall" data-n="כחול" title="כחול" data-c="#3061a1" style="--c:#3061a1;--t:url(assets/y7sw/o12.jpg)" aria-label="כחול" aria-pressed="false"></button><button type="button" data-g="wall" data-n="כחול כהה" title="כחול כהה" data-c="#1d274b" style="--c:#1d274b;--t:url(assets/y7sw/o13.jpg)" aria-label="כחול כהה" aria-pressed="false"></button><button type="button" data-g="wall" data-n="פיסטוק" title="פיסטוק" data-c="#789a10" style="--c:#789a10;--t:url(assets/y7sw/o14.jpg)" aria-label="פיסטוק" aria-pressed="false"></button><button type="button" data-g="wall" data-n="ירוק תפוח" title="ירוק תפוח" data-c="#144b21" style="--c:#144b21;--t:url(assets/y7sw/o15.jpg)" aria-label="ירוק תפוח" aria-pressed="false"></button><button type="button" data-g="wall" data-n="ירוק כהה" title="ירוק כהה" data-c="#1b342e" style="--c:#1b342e;--t:url(assets/y7sw/o16.jpg)" aria-label="ירוק כהה" aria-pressed="false"></button><button type="button" data-g="wall" data-n="אפור בהיר" title="אפור בהיר" data-c="#7a7571" style="--c:#7a7571;--t:url(assets/y7sw/o17.jpg)" aria-label="אפור בהיר" aria-pressed="false"></button><button type="button" data-g="wall" data-n="אפור כהה" title="אפור כהה" data-c="#5c5a5e" style="--c:#5c5a5e;--t:url(assets/y7sw/o18.jpg)" aria-label="אפור כהה" aria-pressed="false"></button><button type="button" data-g="wall" data-n="כסוף" title="כסוף" data-c="#6e6462" style="--c:#6e6462;--t:url(assets/y7sw/o19.jpg)" aria-label="כסוף" aria-pressed="false"></button><button type="button" data-g="wall" data-n="שחור" title="שחור" data-c="#151314" style="--c:#151314;--t:url(assets/y7sw/o20.jpg)" aria-label="שחור" aria-pressed="false"></button></div></div>
+<div class="pick"><b>בד פנימי</b><div class="sw" data-t="int"><button type="button" data-g="int" data-n="זהב" title="זהב" data-c="#8d6b30" style="--c:#8d6b30;--t:url(assets/y7sw/i1.jpg)" aria-label="זהב" aria-pressed="false"></button><button type="button" data-g="int" data-n="חום" title="חום" data-c="#2e211a" style="--c:#2e211a;--t:url(assets/y7sw/i2.jpg)" aria-label="חום" aria-pressed="false"></button><button type="button" data-g="int" data-n="בז׳" title="בז׳" data-c="#947b5c" style="--c:#947b5c;--t:url(assets/y7sw/i3.jpg)" aria-label="בז׳" aria-pressed="false"></button><button type="button" data-g="int" data-n="גולמי" title="גולמי" data-c="#928375" style="--c:#928375;--t:url(assets/y7sw/i4.jpg)" aria-label="גולמי" aria-pressed="true"></button><button type="button" data-g="int" data-n="ירוק כהה" title="ירוק כהה" data-c="#122621" style="--c:#122621;--t:url(assets/y7sw/i5.jpg)" aria-label="ירוק כהה" aria-pressed="false"></button><button type="button" data-g="int" data-n="אפור בהיר" title="אפור בהיר" data-c="#474d52" style="--c:#474d52;--t:url(assets/y7sw/i6.jpg)" aria-label="אפור בהיר" aria-pressed="false"></button><button type="button" data-g="int" data-n="תכלת" title="תכלת" data-c="#495f6c" style="--c:#495f6c;--t:url(assets/y7sw/i7.jpg)" aria-label="תכלת" aria-pressed="false"></button><button type="button" data-g="int" data-n="לבן" title="לבן" data-c="#9b9b91" style="--c:#9b9b91;--t:url(assets/y7sw/i8.jpg)" aria-label="לבן" aria-pressed="false"></button><button type="button" data-g="int" data-n="כחול כהה" title="כחול כהה" data-c="#15384b" style="--c:#15384b;--t:url(assets/y7sw/i9.jpg)" aria-label="כחול כהה" aria-pressed="false"></button></div>
+<div class="inside"><svg viewBox="0 0 96 96" aria-hidden="true"><circle class="fab" id="intF" cx="48" cy="48" r="48" style="fill:var(--int,#efe3c8)"/><g stroke="#b9854e" stroke-width="2" opacity=".85"><line x1="48" y1="48" x2="94.0" y2="48.0"/><line x1="48" y1="48" x2="92.4" y2="59.9"/><line x1="48" y1="48" x2="87.8" y2="71.0"/><line x1="48" y1="48" x2="80.5" y2="80.5"/><line x1="48" y1="48" x2="71.0" y2="87.8"/><line x1="48" y1="48" x2="59.9" y2="92.4"/><line x1="48" y1="48" x2="48.0" y2="94.0"/><line x1="48" y1="48" x2="36.1" y2="92.4"/><line x1="48" y1="48" x2="25.0" y2="87.8"/><line x1="48" y1="48" x2="15.5" y2="80.5"/><line x1="48" y1="48" x2="8.2" y2="71.0"/><line x1="48" y1="48" x2="3.6" y2="59.9"/><line x1="48" y1="48" x2="2.0" y2="48.0"/><line x1="48" y1="48" x2="3.6" y2="36.1"/><line x1="48" y1="48" x2="8.2" y2="25.0"/><line x1="48" y1="48" x2="15.5" y2="15.5"/><line x1="48" y1="48" x2="25.0" y2="8.2"/><line x1="48" y1="48" x2="36.1" y2="3.6"/><line x1="48" y1="48" x2="48.0" y2="2.0"/><line x1="48" y1="48" x2="59.9" y2="3.6"/><line x1="48" y1="48" x2="71.0" y2="8.2"/><line x1="48" y1="48" x2="80.5" y2="15.5"/><line x1="48" y1="48" x2="87.8" y2="25.0"/><line x1="48" y1="48" x2="92.4" y2="36.1"/></g><circle cx="48" cy="48" r="13" fill="#d9f0fa" stroke="#8fb7c9" stroke-width="2"/><circle cx="48" cy="48" r="46" fill="none" stroke="#b9854e" stroke-width="4"/></svg><small>מבט מלמעלה אל תקרת היורט מבפנים</small></div></div>
+<p class="sel" id="sel" aria-live="polite">גג: <span>שנהב</span> · קירות: <span>שנהב</span> · פנים: <span>גולמי</span></p>
+<div class="studio-btns"><button type="button" class="btn btn-secondary" id="rnd">הפתיעו אותי</button><a class="btn btn-primary" id="waColors" href="#" target="_blank" rel="noopener">שלחו לנו את הבחירה</a></div>
+<p class="studio-note">הצבעים להמחשה בלבד. גווני הבד המדויקים יאושרו בשיחה עם נציג.</p>
+</div>
+</div>
+</section>
 
 <section class="sec" id="gallery" style="padding-bottom:0"><span class="kicker">מהשטח</span><h2 class="sec-title">היורט בשטח</h2><div class="vids wide"><figure><video src="assets/video/yurt-1.mp4" poster="assets/video/yurt-1.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: יורט בשטח"></video></figure><figure><video src="assets/video/yurt-2.mp4" poster="assets/video/yurt-2.jpg" muted loop playsinline preload="metadata" aria-label="סרטון: פנים היורט"></video></figure></div></section>
 
@@ -421,4 +553,22 @@ sec.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=
 <script src="a11y-widget.js" defer data-color="#c67139" data-statement="accessibility.html"></script>
 <script>/* when the catalog is embedded in another site (iframe), open outside links (WhatsApp, the main site) in a new tab */(function(){try{if(window.self===window.top)return}catch(e){}document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target="_blank";a.rel="noopener"})})();</script>
 <script>/* respect reduced motion: no autoplay */if(matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll("video[autoplay]").forEach(function(v){v.removeAttribute("autoplay");v.pause()});</script>
+<script>
+(function(){
+var WA='https://wa.me/972515490099?text=';
+var st=document.getElementById('studio'),sel=document.getElementById('sel'),pick={roof:'שנהב',wall:'שנהב',int:'גולמי'};
+function line(){return 'גג: '+pick.roof+' · קירות: '+pick.wall+' · פנים: '+pick.int}
+function show(){sel.innerHTML='גג: <span>'+pick.roof+'</span> · קירות: <span>'+pick.wall+'</span> · פנים: <span>'+pick.int+'</span>';
+ document.getElementById('waColors').href=WA+encodeURIComponent('שלום, אני מעוניינ/ת ביורט. הצבעים שבחרתי: '+line())}
+function pulse(id){var e=document.getElementById(id);if(!e)return;e.classList.remove('pulse');void e.getBBox();e.classList.add('pulse')}
+function set(g,btn){var n=btn.dataset.n,c=btn.dataset.c;
+ [].forEach.call(btn.parentNode.children,function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')});
+ st.style.setProperty(g==='roof'?'--roof':g==='wall'?'--wall':'--int',c);pick[g]=n;show();
+ pulse(g==='roof'?'roofF':g==='wall'?'wallF':'intF')}
+st.addEventListener('click',function(e){var b=e.target.closest('.sw button');if(b)set(b.dataset.g,b)});
+document.getElementById('rnd').addEventListener('click',function(){
+ ['roof','wall','int'].forEach(function(g,i){var bs=st.querySelectorAll('.sw button[data-g="'+g+'"]');var b=bs[Math.floor(Math.random()*bs.length)];setTimeout(function(){set(g,b)},i*220)})});
+show();
+})();
+</script>
 </body></html>
