@@ -200,6 +200,19 @@ footer .mark{height:150px;margin:0 auto 14px}
 footer .en{font:500 46px "Cormorant Garamond",serif;letter-spacing:.16em}
 @media(max-width:640px){header .logo img{height:44px}header .logo b{font-size:19px;letter-spacing:.08em}header .logo small{display:none}}
 @media(max-width:760px){header .wrap{height:auto;flex-direction:column;padding:8px 0 6px;gap:2px}html{scroll-padding-top:100px}.hero{padding-top:130px}}
+
+/* lighter, softer studio */
+.studio{background:#dcc9b2;color:var(--ink)}
+.studio .kicker,.studio .hint,.studio .note{color:#5f4532}
+.studio .swatch{color:#5f4532}
+.studio .swatch i{box-shadow:0 0 0 4px #dcc9b2,0 0 0 6px transparent}
+.studio .swatch[aria-pressed=true]{color:var(--ink)}
+.studio .swatch[aria-pressed=true] i{box-shadow:0 0 0 4px #dcc9b2,0 0 0 6px #6e4b37}
+.models button{opacity:.72}
+.models button[aria-pressed=true] img{border-color:#6e4b37}
+.studio .btn{background:#6e4b37;border-color:#6e4b37;color:var(--linen)}
+.studio .btn:hover{background:transparent;color:#6e4b37}
+.frame{box-shadow:0 40px 70px -40px #4a301e99}
 </style>
 </head>
 <body>
@@ -219,12 +232,6 @@ footer .en{font:500 46px "Cormorant Garamond",serif;letter-spacing:.16em}
   </div>
   <div class="arch hang"><img src="img/stone.jpg" alt="עבודת מקרמה בגוון אבן על ענף, תלויה מעל מזנון עץ"></div>
 </div></section>
-
-<div class="marquee" aria-hidden="true"><div><span>לאט <b>✦</b> ביד <b>✦</b> מהטבע <b>✦</b> קשר אחר קשר <b>✦</b> עם כוונה <b>✦</b></span><span>לאט <b>✦</b> ביד <b>✦</b> מהטבע <b>✦</b> קשר אחר קשר <b>✦</b> עם כוונה <b>✦</b></span><span>לאט <b>✦</b> ביד <b>✦</b> מהטבע <b>✦</b> קשר אחר קשר <b>✦</b> עם כוונה <b>✦</b></span><span>לאט <b>✦</b> ביד <b>✦</b> מהטבע <b>✦</b> קשר אחר קשר <b>✦</b> עם כוונה <b>✦</b></span></div><div><span>לאט <b>✦</b> ביד <b>✦</b> מהטבע <b>✦</b> קשר אחר קשר <b>✦</b> עם כוונה <b>✦</b></span><span>לאט <b>✦</b> ביד <b>✦</b> מהטבע <b>✦</b> קשר אחר קשר <b>✦</b> עם כוונה <b>✦</b></span><span>לאט <b>✦</b> ביד <b>✦</b> מהטבע <b>✦</b> קשר אחר קשר <b>✦</b> עם כוונה <b>✦</b></span><span>לאט <b>✦</b> ביד <b>✦</b> מהטבע <b>✦</b> קשר אחר קשר <b>✦</b> עם כוונה <b>✦</b></span></div></div>
-
-<div class="tie" aria-hidden="true" style=""><svg data-knot="eight"></svg></div>
-
-<section class="manifest"><svg class="deco" data-knot="trefoil" style="--w:170px;top:40px;left:3%" aria-hidden="true"></svg><svg class="deco" data-knot="eight" style="--w:140px;bottom:30px;right:4%" aria-hidden="true"></svg><div class="wrap"><p><span>בכל</span> <span>קשר</span> <span>יש</span> <span>רגע</span> <span>שעצרתי</span> <span>בו.</span> <span>חוט</span> <span>לבדו</span> <span>הוא</span> <span>עדין,</span> <span>אבל</span> <span>כשהוא</span> <span>נקשר</span> <span>באחרים,</span> <span>הוא</span> <span>מחזיק.</span> <span>כמו</span> <span>משפחה.</span> <span>כמו</span> <span>זיכרון.</span> <span>כמו</span> <span>בית.</span></p></div></section>
 
 <section class="studio" id="studio"><div class="wrap">
   <div class="stage">
@@ -420,14 +427,6 @@ function rest() { loupe.classList.remove('on'); frame.style.transform = ''; }
 ['pointermove', 'pointerdown'].forEach(ev => frame.addEventListener(ev, feel));
 ['pointerleave', 'pointerup', 'pointercancel'].forEach(ev => frame.addEventListener(ev, rest));
 
-// scroll: progress cord and words that light up
-const words = $$('.manifest p span');
-function onScroll() {
-  const r = $('.manifest p').getBoundingClientRect();
-  const n = (innerHeight * .9 - r.top) / (r.height + innerHeight * .35) * words.length;
-  words.forEach((w, i) => w.classList.toggle('lit', i < n));
-}
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 </script>
 </body>
