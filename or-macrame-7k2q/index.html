@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>אור · אמנות מקרמה</title>
+<title>OR MACRAME · מקרמה בעבודת יד</title>
 <meta name="description" content="אור, אמנית מקרמה. עבודות קיר בקשירה ידנית על עץ טבעי, גם בהזמנה אישית.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Frank+Ruhl+Libre:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{
   --linen:#f3eee5; --linen-2:#e9e1d4; --ink:#33261f; --muted:#6d5f54;
@@ -188,12 +188,24 @@ section>.wrap{position:relative;z-index:1}
 .pick{font-size:38px}
 .hint{font-size:21px}
 .logo small{font-size:17px}
+
+/* brand */
+header .logo{gap:12px}
+header .logo img{height:58px;width:auto}
+header .logo span{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+header .logo b{font:500 30px "Cormorant Garamond",serif;letter-spacing:.14em;color:#4f3a14;white-space:nowrap}
+header .logo small{display:block;font-size:14px;letter-spacing:.26em;color:#4f3a14}
+header .wrap{height:76px}
+footer .mark{height:150px;margin:0 auto 14px}
+footer .en{font:500 46px "Cormorant Garamond",serif;letter-spacing:.16em}
+@media(max-width:640px){header .logo img{height:44px}header .logo b{font-size:19px;letter-spacing:.08em}header .logo small{display:none}}
+@media(max-width:760px){header .wrap{height:auto;flex-direction:column;padding:8px 0 6px;gap:2px}html{scroll-padding-top:100px}.hero{padding-top:130px}}
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
-  <a class="logo" href="#top">אור <small>אמנות מקרמה</small></a>
+  <a class="logo" href="#top"><img src="img/logo.png" alt=""><span><b dir="ltr" lang="en">OR MACRAME</b><small>מקרמה בעבודת יד</small></span></a>
   <nav><a href="#studio">סטודיו</a><a href="#works">עבודות</a><a href="#workshops">סדנאות</a><a href="#process">התהליך</a><a href="#about">אור</a><a href="#order">הזמנה</a></nav>
 </div></header>
 
@@ -313,8 +325,9 @@ section>.wrap{position:relative;z-index:1}
 </main>
 
 <footer>
-  <div class="logo">אור</div>
-  <p>אמנות מקרמה · יונתן ואור</p>
+  <img class="mark" src="img/logo-light.png" alt="">
+  <div class="en" dir="ltr" lang="en">OR MACRAME</div>
+  <p>מקרמה בעבודת יד · יונתן ואור</p>
 </footer>
 
 <dialog id="box"><img alt=""><form method="dialog"><button class="btn ghost">סגירה</button></form></dialog>
