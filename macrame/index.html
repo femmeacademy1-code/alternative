@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OR MACRAME · מקרמה בעבודת יד</title>
 <meta name="description" content="אור, אמנית מקרמה. עבודות קיר בקשירה ידנית על עץ טבעי, גם בהזמנה אישית.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -250,6 +250,101 @@ html{scroll-padding-top:110px}
 .details p{color:var(--ink)}
 .about h2{margin-bottom:22px;font-size:clamp(38px,4.6vw,62px)}
 dialog::backdrop{background:rgba(120,95,74,.82)}
+
+/* mobile experience */
+.swipehint,.stickycta{display:none}
+@media(max-width:760px){
+  body{font-size:19px;line-height:1.65}
+  section{padding:54px 0}
+  .wrap{width:min(1180px,100% - 32px)}
+  h2,.about h2{font-size:38px}
+  .kicker{font-size:21px;margin-bottom:10px}
+  .head{margin-bottom:30px}
+  .lead{font-size:20px;margin-top:14px}
+  html{scroll-padding-top:62px}
+
+  /* one slim header row that steps aside while reading */
+  header{transition:transform .3s}
+  header.away{transform:translateY(-100%)}
+  header .wrap{height:58px;flex-direction:row;justify-content:space-between;padding:0;gap:8px}
+  header .logo img{height:42px}
+  header .logo span{display:none}
+  nav{gap:2px;font-size:18px}
+  nav a{padding:10px 9px}
+
+  .hero{min-height:0;padding:76px 0 40px}
+  .hero .wrap{gap:28px;text-align:center}
+  .brand{margin:0 auto 14px}
+  .brand img{height:104px}
+  .brand b{font-size:34px}
+  .brand small{font-size:15px;letter-spacing:.3em}
+  .hero .kicker{font-size:17px;letter-spacing:.02em}
+  .hero h1{font-size:50px;margin-bottom:14px}
+  .hero .sub{font-size:20px;margin:0 auto 22px}
+  .actions{flex-direction:column;align-items:stretch;max-width:340px;margin-inline:auto}
+  .arch{max-width:340px}
+
+  /* studio: picture, colours right under it, then models */
+  #studio{padding:36px 0 44px}
+  .studio .wrap{display:flex;flex-direction:column;gap:0;text-align:center}
+  .studio .wrap>div:not(.stage){display:contents}
+  .studio .kicker{display:none}
+  .studio h2{order:1;margin-bottom:16px;font-size:32px}
+  .stage{order:2;max-width:none}
+  .frame{width:min(100%,36svh);margin-inline:auto;touch-action:pan-y}
+  .hint{font-size:16px;margin-top:8px}
+  .pick{display:none}
+  .studio .swatches{order:3;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%;margin-top:12px}
+  .studio .swatch{font-size:14px;padding:0;gap:6px}
+  .studio .swatch i{width:40px;height:40px}
+  .models{order:4;width:100%;max-width:360px;margin:20px auto 0;gap:8px}
+  .models button{font-size:17px}
+  .name{order:5;font-size:28px;margin-top:12px}
+  .studio .btn{order:6;align-self:stretch;margin-top:12px}
+  .note{order:7;font-size:14px}
+  .loupe{width:170px;height:170px}
+
+  .saying{padding:46px 0}
+  .saying blockquote{font-size:34px}
+
+  /* works and workshops: swipe sideways instead of a long scroll */
+  .works,.circles{display:flex;grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 12px;scroll-padding-inline:16px;max-width:none;scrollbar-width:none}
+  .works::-webkit-scrollbar,.circles::-webkit-scrollbar{display:none}
+  .work,.work:nth-child(even),.circle{flex:0 0 80%;scroll-snap-align:start;margin:0}
+  .js .work.reveal,.js .circle.reveal{opacity:1;transform:none}
+  .work h3{font-size:34px;margin-top:14px}
+  .work p{font-size:18px}
+  .work a{display:inline-block;padding:10px 0}
+  .swipehint{display:block;text-align:center;font-size:16px;color:var(--muted);margin-top:4px}
+  .circle{padding:36px 22px 28px}
+  .circle svg{width:86px;height:86px}
+  .circle h3{font-size:34px}
+  .together{font-size:28px;margin-top:34px}
+
+  .details .wrap{gap:12px}
+  .details .txt{text-align:center;margin-bottom:8px}
+
+  .steps{grid-template-columns:1fr 1fr;gap:28px 14px}
+  .steps li{padding:0}
+  .steps h3{font-size:28px}
+  .steps p{font-size:17px;line-height:1.5}
+
+  .about .wrap{gap:26px;text-align:center}
+  .about .arch{max-width:260px}
+  .about blockquote{font-size:28px;margin-bottom:14px}
+
+  form{gap:18px}
+  input,select,textarea{font-size:19px;min-height:48px}
+  form .btn{width:100%}
+  .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+
+  footer{padding:44px 16px 110px}
+  footer .mark{height:104px}
+  footer .en{font-size:32px}
+
+  .stickycta{display:flex;position:fixed;z-index:25;inset:auto 16px calc(12px + env(safe-area-inset-bottom)) 16px;box-shadow:0 10px 28px #3a261855;transition:transform .35s,opacity .35s}
+  .stickycta.off{transform:translateY(160%);opacity:0;pointer-events:none}
+}
 </style>
 </head>
 <body>
@@ -314,6 +409,7 @@ dialog::backdrop{background:rgba(120,95,74,.82)}
       <h3>חוף</h3><p>כותנה בהירה על עץ סחף. קלאסיקה שמתאימה לכל קיר.</p><a href="#order" data-pick="חוף">אני רוצה כזו</a>
     </article>
   </div>
+  <p class="swipehint">החליקו לצד לעוד דגמים ←</p>
 </div></section>
 
 <section class="details"><div class="wrap">
@@ -330,6 +426,7 @@ dialog::backdrop{background:rgba(120,95,74,.82)}
     <article class="circle reveal"><svg data-knot="eight" aria-hidden="true"></svg><h3>למשפחה</h3><p>ילדים, הורים וסבים קושרים יחד. זמן בלי מסכים, ומזכרת משותפת שנשארת על הקיר.</p><a class="btn" href="#order" data-pick="סדנה למשפחה">לתיאום סדנה</a></article>
     <article class="circle reveal"><svg data-knot="flower" aria-hidden="true"></svg><h3>לעסקים</h3><p>גיבוש אחר לצוות: עוצרים, נושמים ויוצרים זה לצד זה. מתאים ליום כיף, לרווחה ולאירועי חברה.</p><a class="btn" href="#order" data-pick="סדנה לעסקים">לתיאום סדנה</a></article>
   </div>
+  <p class="swipehint">החליקו לצד ←</p>
   <p class="together reveal">חוט לבדו נקרע בקלות.<br>כשקושרים יחד, מחזיקים.</p>
 </div></section>
 
@@ -365,6 +462,8 @@ dialog::backdrop{background:rgba(120,95,74,.82)}
   </form>
 </div></section>
 </main>
+
+<a class="btn stickycta off" href="#order">להזמנה אישית</a>
 
 <footer>
   <img class="mark" src="img/logo.png" alt="">
@@ -459,8 +558,27 @@ function feel(e) {
   if (!still && e.pointerType === 'mouse') frame.style.transform = `rotateY(${(x / w - .5) * 7}deg) rotateX(${(.5 - y / h) * 7}deg)`;
 }
 function rest() { loupe.classList.remove('on'); frame.style.transform = ''; }
-['pointermove', 'pointerdown'].forEach(ev => frame.addEventListener(ev, feel));
-['pointerleave', 'pointerup', 'pointercancel'].forEach(ev => frame.addEventListener(ev, rest));
+frame.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || loupe.classList.contains('on')) feel(e); });
+frame.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') rest(); });
+frame.addEventListener('click', e => {
+  if (e.pointerType === 'mouse') return;
+  loupe.classList.contains('on') ? rest() : feel(e);
+});
+$$('.models button, .studio .swatch').forEach(b => b.addEventListener('click', rest));
+addEventListener('scroll', () => { if (loupe.classList.contains('on') && matchMedia('(pointer: coarse)').matches) rest(); }, { passive: true });
+if (matchMedia('(pointer: coarse)').matches) $('.hint').textContent = 'הקישו על העבודה כדי להגדיל את המרקם';
+
+// header hides on the way down; the order button shows between the hero and the form
+const head = $('header'), cta = $('.stickycta');
+let lastY = scrollY;
+function onScroll() {
+  const y = scrollY;
+  if (Math.abs(y - lastY) > 8) { head.classList.toggle('away', y > lastY && y > 200); lastY = y; }
+  const form = $('#order').getBoundingClientRect();
+  const studio = $('#studio').getBoundingClientRect();
+  cta.classList.toggle('off', y < innerHeight * .8 || form.top < innerHeight * .85 || (studio.top < innerHeight * .7 && studio.bottom > innerHeight * .3));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 
 </script>
