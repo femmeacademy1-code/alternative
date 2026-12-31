@@ -1,0 +1,4 @@
+StamAshkenazCLM.ttf, from the Culmus project (culmus 0.133).
+Copyright 2007-2010 Yoram Gnat.
+License: GNU GPL version 2 with the font embedding exception.
+Source and full license text: https://culmus.sourceforge.io
