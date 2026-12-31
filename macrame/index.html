@@ -12,7 +12,7 @@
 <style>
 :root{
   --linen:#f3eee5; --linen-2:#e9e1d4; --ink:#33261f; --muted:#6d5f54;
-  --wood:#5e2c1f; --sand:#b8946a; --sage:#748466; --sage-d:#46553f; --sage-l:#c8d1bb; --earth:#8c6a50; --earth-l:#f6eadc; --stone:#8b7e73; --cream:#d9cbb2;
+  --wood:#8a654a; --sand:#b8946a; --sage:#748466; --sage-d:#46553f; --sage-l:#c8d1bb; --earth:#8c6a50; --earth-l:#f6eadc; --stone:#8b7e73; --cream:#d9cbb2;
   --thread:var(--sand);
   --serif:"Frank Ruhl Libre",serif; --text:"Frank Ruhl Libre",serif;
 }
@@ -193,8 +193,8 @@ section>.wrap{position:relative;z-index:1}
 header .logo{gap:12px}
 header .logo img{height:58px;width:auto}
 header .logo span{display:flex;flex-direction:column;align-items:center;line-height:1.1}
-header .logo b{font:500 30px "Cormorant Garamond",serif;letter-spacing:.14em;color:#4f3a14;white-space:nowrap}
-header .logo small{display:block;font-size:14px;letter-spacing:.26em;color:#4f3a14}
+header .logo b{font:500 30px "Cormorant Garamond",serif;letter-spacing:.14em;color:#7a5c3a;white-space:nowrap}
+header .logo small{display:block;font-size:14px;letter-spacing:.26em;color:#7a5c3a}
 header .wrap{height:76px}
 footer .mark{height:150px;margin:0 auto 14px}
 footer .en{font:500 46px "Cormorant Garamond",serif;letter-spacing:.16em}
@@ -207,11 +207,11 @@ footer .en{font:500 46px "Cormorant Garamond",serif;letter-spacing:.16em}
 .studio .swatch{color:#5f4532}
 .studio .swatch i{box-shadow:0 0 0 4px #dcc9b2,0 0 0 6px transparent}
 .studio .swatch[aria-pressed=true]{color:var(--ink)}
-.studio .swatch[aria-pressed=true] i{box-shadow:0 0 0 4px #dcc9b2,0 0 0 6px #6e4b37}
+.studio .swatch[aria-pressed=true] i{box-shadow:0 0 0 4px #dcc9b2,0 0 0 6px #8a654a}
 .models button{opacity:.72}
-.models button[aria-pressed=true] img{border-color:#6e4b37}
-.studio .btn{background:#6e4b37;border-color:#6e4b37;color:var(--linen)}
-.studio .btn:hover{background:transparent;color:#6e4b37}
+.models button[aria-pressed=true] img{border-color:#8a654a}
+.studio .btn{background:#8a654a;border-color:#8a654a;color:var(--linen)}
+.studio .btn:hover{background:transparent;color:#8a654a}
 .frame{box-shadow:0 40px 70px -40px #4a301e99}
 
 /* stacked logo: drawing above the name */
@@ -222,7 +222,7 @@ header .logo small{display:none}
 header .wrap{height:104px}
 html{scroll-padding-top:110px}
 .hero{padding-top:140px}
-.brand{display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;margin-bottom:20px;color:#4f3a14;animation:rise 1.2s both}
+.brand{display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;margin-bottom:20px;color:#7a5c3a;animation:rise 1.2s both}
 .brand img{height:clamp(110px,16vh,180px);width:auto}
 .brand b{font:500 clamp(36px,4.2vw,56px)/1.2 "Cormorant Garamond",serif;letter-spacing:.14em;white-space:nowrap}
 .brand small{font-size:clamp(17px,1.6vw,21px);letter-spacing:.4em}
@@ -243,6 +243,13 @@ html{scroll-padding-top:110px}
 .saying{padding:clamp(60px,8vw,110px) 0;text-align:center}
 .saying blockquote{font:300 clamp(36px,5.6vw,72px)/1.4 var(--serif);color:#7a5c3a}
 .saying figcaption{margin-top:18px;font-size:21px;color:var(--muted)}
+
+/* light brown, like the studio, in place of the dark areas */
+.details,footer{background:#dcc9b2;color:var(--ink)}
+.details .kicker{color:#5f4532}
+.details p{color:var(--ink)}
+.about h2{margin-bottom:22px;font-size:clamp(38px,4.6vw,62px)}
+dialog::backdrop{background:rgba(120,95,74,.82)}
 </style>
 </head>
 <body>
@@ -340,9 +347,9 @@ html{scroll-padding-top:110px}
   <!-- להחליף בתמונה של אור -->
   <div class="arch reveal"><img loading="lazy" src="img/sunset-detail.jpg" alt="פרנזים וחרוזים בעבודה של אור"></div>
   <div class="reveal">
-    <div class="kicker">נעים להכיר</div>
+    <h2>נעים להכיר, אני אור</h2>
     <blockquote>כשהידיים קושרות, הכול מאט.</blockquote>
-    <p>אור היא אמנית מקרמה. היא יוצרת עבודות קיר מחוטי כותנה ועץ טבעי, כל אחת בקצב שלה.</p>
+    <p>אני אמנית מקרמה, ויוצרת עבודות קיר מחוטי כותנה ועץ טבעי, כל אחת בקצב שלה.</p>
   </div>
 </div></section>
 
@@ -360,7 +367,7 @@ html{scroll-padding-top:110px}
 </main>
 
 <footer>
-  <img class="mark" src="img/logo-light.png" alt="">
+  <img class="mark" src="img/logo.png" alt="">
   <div class="en" dir="ltr" lang="en">OR MACRAME</div>
   <p>מקרמה בעבודת יד · יונתן ואור</p>
 </footer>
